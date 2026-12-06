@@ -106,7 +106,7 @@ h1, h2, .sub, [data-text] { overflow-wrap: anywhere; }
 .toolbar { flex-wrap: wrap; max-width: calc(100vw - 116px); }
 .toolbar .help { line-height: 1.35; }
 .nav { text-align: center; }
-.nav .progress i { height: calc(100% / 14); }
+.nav .progress i { height: calc(100% / 16); }
 #status:empty { display: none; }
 #status { background: var(--paper); padding: 5px 10px; border-radius: 8px; }
 .hero h1, .closing h1 { text-wrap: balance; }
@@ -163,7 +163,7 @@ dialog:not([open]) { display: none; }
 #particles-toggle::after { content: 'OFF'; font-size: .68em; }
 #particles-toggle[aria-pressed=true]::after { content: 'ON'; }
 .arena {
-  isolation: isolate; height: clamp(285px, 49dvh, 480px); cursor: pointer;
+  isolation: isolate; height: clamp(285px, 49dvh, 480px); cursor: default;
   --sky: linear-gradient(180deg, #060e25 0%, #101f43 20%, #224f89 45%, #448cc6 67%, #94cef1 90%, #d1eaf2);
   background: var(--sky); transition: background-color .2s;
 }
@@ -197,7 +197,9 @@ dialog:not([open]) { display: none; }
 }
 .balloon-rig:hover { box-shadow: none; }
 .balloon-rig:hover .balloon-envelope { filter: brightness(1.07); }
-[data-view=earth] .balloon-rig { left: 55%; top: 49%; transition: none; }
+[data-view=earth] .balloon-rig { left: 55%; top: 49%; transition: none; cursor: default; }
+[data-view=earth] .balloon-rig:hover .balloon-envelope { filter: none; }
+[data-view=flight][data-flight-phase="0"] .balloon-rig { transition: none; }
 [data-flight-phase]:not([data-flight-phase="0"])[data-view=flight] .balloon-rig {
   --body-width: clamp(88px, 13.2vw, 172px); left: 27%; top: 38%;
 }
@@ -212,7 +214,7 @@ dialog:not([open]) { display: none; }
 .balloon-camera { position: relative; width: clamp(24px, 3.4vw, 45px); aspect-ratio: 1.55; border: 1px solid #182334; border-radius: 4px; background: linear-gradient(135deg,#697e95,#263648 60%); box-shadow: 0 3px 8px #10172c77; }
 .balloon-camera::before { content: ''; position: absolute; left: 32%; top: 17%; width: 38%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #819cb6; background: radial-gradient(circle at 37% 40%, #8ce9f4 0 9%, #365a7b 17%, #16283b 47%, #080e1b 69%); }
 .balloon-camera::after { content: ''; position: absolute; right: 8%; top: 13%; width: 9%; aspect-ratio: 1; background: #ff6578; border-radius: 50%; }
-#flight-speech { position: absolute; z-index: 6; left: 44%; top: 12%; right: 4%; border: 1px solid #a0b5d2; border-radius: 18px; background: #a0b5d249; text-align: left; }
+#flight-speech { position: absolute; z-index: 6; left: 44%; top: 12%; right: 4%; border: 1px solid #a0b5d2; border-radius: 18px; background: #a0b5d249; text-align: center; }
 #flight-speech.visible, .editing #flight-speech { background: #f4f8fff5; box-shadow: 0 8px 26px #18234444; }
 #flight-speech p { padding: clamp(9px, 1.5vw, 22px); font-weight: 700; font-size: clamp(14px, 1.75vw, 30px); line-height: 1.42; }
 #flight-speech::before { content: ''; position: absolute; left: -9px; top: 36%; width: 15px; height: 15px; background: inherit; border-left: 1px solid #a0b5d2; border-bottom: 1px solid #a0b5d2; transform: rotate(45deg); }
@@ -273,6 +275,10 @@ dialog:not([open]) { display: none; }
   .balloon-rig { transition-duration: .1s; }
 }
 
+#review-trigger { font: inherit; font-weight: inherit; padding: 0 .15em; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: none; }
+#review-dialog { width: min(88vw, 840px); }
+.review-conclusion { font-size: var(--main); text-align: center; padding: .65em 0; }
+#s-goal .block-answer { min-height: 18dvh; font-size: var(--sub); }
 </style>
 <script>/**
  * @license
@@ -299,7 +305,7 @@ if (!window.THREE) {
 </div>
 <nav class="nav" aria-label="슬라이드 이동">
   <button id="prev" type="button" aria-label="이전 슬라이드 또는 단계" disabled="">↑</button>
-  <output id="counter" aria-live="polite">1 / 14</output>
+  <output id="counter" aria-live="polite">1 / 16</output>
   <div class="progress" aria-hidden="true"><i style=""></i></div>
   <button id="next" type="button" aria-label="다음 슬라이드 또는 단계">↓</button>
   <button id="fullscreen" class="small" type="button">전체 화면</button>
@@ -317,6 +323,23 @@ if (!window.THREE) {
   </div>
 </section>
 
+<section class="slide center" id="s-review" aria-labelledby="review-title" aria-hidden="true" inert="">
+  <h2 id="review-title" data-move=""><span data-text="">지난 번 </span><button class="blank review-trigger" id="review-trigger" type="button" aria-haspopup="dialog" aria-controls="review-dialog" data-move=""><span data-text="">실험 결과</span></button><span data-text="">는?</span></h2>
+  <figure class="lesson-media" data-move="">
+    <video id="review-video" controls playsinline preload="metadata" aria-label="지난 시간 실험 영상" src="./assets/실험as.mp4"></video>
+  </figure>
+  <dialog id="review-dialog" aria-labelledby="review-dialog-title" data-move="">
+    <div class="modal-top">
+      <strong id="review-dialog-title">지난 번 실험 결과</strong>
+      <button class="close" type="button" aria-label="닫기">×</button>
+    </div>
+    <p class="review-conclusion" data-text="">온도가 높을수록 기체의 부피는 커진다.</p>
+  </dialog>
+</section>
+<section class="slide center" id="s-goal" aria-labelledby="goal-title" aria-hidden="true" inert="">
+  <h2 id="goal-title" data-move="" data-text="">학습 목표</h2>
+  <button class="reveal block-answer emphasis" type="button" aria-label="학습 목표 공개" aria-expanded="false" data-reveal="" data-move=""><span class="answer" data-text="">기체에 작용하는 압력과 부피의 관계를 설명할 수 있다.</span></button>
+</section>
 <section class="slide center" id="s2" aria-labelledby="title-2" aria-hidden="true" inert="">
   <h2 id="title-2" data-move="" data-text="">헬륨 풍선을 우주까지 쏘아 올리면?</h2>
   <figure class="lesson-media" data-move="">
@@ -360,7 +383,7 @@ if (!window.THREE) {
       </button>
       <div id="particle-surface" aria-hidden="true" hidden=""></div>
       <div id="flight-speech" class="reveal" data-move="" aria-hidden="false" hidden="">
-        <p class="answer" data-text="">풍선 속의 기체 입자의 개수는 그대로입니다.<div><br>주변에 풍선을 누르는 기체 입자들이 줄어들면서,<br><strong>가해지는 압력이 약해져서</strong> 부풀다가<br>풍선이 견디지 못하면 터집니다.</div></p>
+        <p class="answer" data-text="">풍선 속의 기체 입자의 개수는 그대로입니다.<br><br>주변에 풍선을 누르는 기체 입자들이 줄어들면서,<br><strong>가해지는 압력이 약해져서</strong> 부풀다가<br>풍선이 견디지 못하면 터집니다.</p>
       </div>
     </div>
     <p id="flight-hint" class="hint" aria-live="polite"></p>
@@ -477,7 +500,8 @@ if (!window.THREE) {
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const slides = $$('.slide');
-const video = $('#lesson-video');
+const videos = $$('main video');
+const reviewDialog = $('#review-dialog');
 const dialog = $('#boyle-dialog');
 const stage = $('#atmosphere-stage');
 const balloon = $('#balloon');
@@ -523,7 +547,7 @@ $$('[data-lab]').forEach(frame => frame.addEventListener('load', () => {
 function refreshMotion() {
   const active = !document.hidden && !editing;
   $$('[data-lab][srcdoc]').forEach(frame => updateFrame(frame, active && slides[index].contains(frame)));
-  if (active && index === 3 && particlesOn) {
+  if (active && slides[index].contains(stage) && particlesOn) {
     if (!frameJob) {
       lastFrame = 0;
       frameJob = requestAnimationFrame(particleLoop);
@@ -539,8 +563,9 @@ function showSlide(target) {
   finishText();
   select(null);
   if (target !== index) {
-    video.pause();
+    videos.forEach(video => video.pause());
     if (dialog.open) dialog.close();
+    if (reviewDialog.open) reviewDialog.close();
     if (slides[index].contains(document.activeElement)) document.activeElement.blur();
   }
   index = target;
@@ -565,16 +590,19 @@ function updateFlight() {
   stage.dataset.flightPhase = flightPhase;
   $('#scientist').hidden = view !== 'earth';
   balloon.hidden = view === 'space';
-  speech.hidden = view !== 'flight';
-  speech.classList.toggle('visible', view === 'flight' && flightPhase === 2);
-  speech.setAttribute('aria-hidden', view !== 'flight' || flightPhase !== 2);
-  balloon.setAttribute('aria-label', flightPhase === 0 || view === 'earth'
-    ? '풍선 상승 시작' : flightPhase === 1 ? '풍선 설명 보기' : '풍선 설명 접기');
+  const showSpeech = view === 'flight' && flightPhase === 2;
+  speech.hidden = !showSpeech;
+  speech.classList.toggle('visible', showSpeech);
+  speech.setAttribute('aria-hidden', !showSpeech);
+  balloon.tabIndex = view === 'flight' ? 0 : -1;
+  balloon.setAttribute('aria-disabled', view !== 'flight');
+  balloon.setAttribute('aria-label', view !== 'flight'
+    ? '헬륨 풍선' : flightPhase === 0 ? '풍선 상승 시작' : flightPhase === 1 ? '풍선 설명 보기' : '풍선 설명 접기');
   sceneButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.scene === view));
   const hints = {
     space: '공기 입자 표현을 켜고 지구 표면 가까이와 우주 쪽을 비교해 보세요.',
-    earth: '카메라를 단 헬륨 풍선을 눌러 보세요.',
-    flight: ['클릭하거나 다음 버튼으로 풍선을 띄워 보세요.', '커진 풍선을 다시 눌러 설명을 확인하세요.', '']
+    earth: '공기 입자 표현을 켜고 지구 표면 가까이의 공기와 풍선을 관찰해 보세요.',
+    flight: ['풍선을 눌러 상승하는 모습을 확인해 보세요.', '커진 풍선을 다시 눌러 설명을 확인하세요.', '']
   };
   $('#flight-hint').textContent = view === 'flight' ? hints.flight[flightPhase] : hints[view];
 }
@@ -591,10 +619,9 @@ function setView(nextView, reset = true) {
 }
 
 function flightStep(direction) {
+  if (view !== 'flight') return false;
   if (direction > 0 && flightPhase < 2) {
     if (flightPhase === 0) {
-      flightOrigin = view;
-      setView('flight', false);
       // Give the browser a layout pass at the launch position before animating.
       balloon.getBoundingClientRect();
     }
@@ -604,22 +631,21 @@ function flightStep(direction) {
   }
   if (direction < 0 && flightPhase > 0) {
     flightPhase -= 1;
-    if (flightPhase === 0) setView(flightOrigin, false);
-    else updateFlight();
+    updateFlight();
     return true;
   }
   return false;
 }
 
 function advance(direction) {
-  if (!editing && index === 3 && flightStep(direction)) return;
+  if (!editing && slides[index].contains(stage) && flightStep(direction)) return;
   showSlide(index + direction);
 }
 
 $('#prev').onclick = () => advance(-1);
 $('#next').onclick = () => advance(1);
 window.lessonNavigate = direction => {
-  if (!editing && !dialog.open && [6, 8].includes(index)) advance(direction);
+  if (!editing && !dialog.open && $('[data-lab]', slides[index])) advance(direction);
 };
 $('#fullscreen').onclick = async () => {
   try {
@@ -642,14 +668,11 @@ particleToggle.onclick = () => {
   refreshMotion();
 };
 function activateBalloon() {
+  if (view !== 'flight') return;
   if (flightPhase < 2) flightStep(1);
   else flightStep(-1);
 }
 balloon.onclick = activateBalloon;
-slides[3].addEventListener('click', event => {
-  if (event.target.closest('button, #flight-speech')) return;
-  if (flightPhase < 2) flightStep(1);
-});
 
 function toggleReveal(button, visible) {
   button.classList.toggle('visible', visible);
@@ -663,13 +686,18 @@ $('#syringe').onclick = event => {
   button.setAttribute('aria-label', active ? '주사기 실험 처음 질문 보기' : '주사기 실험 결과 보기');
 };
 
+$('#review-trigger').onclick = () => {
+  if (!reviewDialog.open) reviewDialog.showModal();
+};
+reviewDialog.querySelector('.close').onclick = () => reviewDialog.close();
+
 $('.result-comic').onclick = () => { if (!dialog.open) dialog.showModal(); };
 dialog.addEventListener('click', event => {
   if (dialog.open && (!editing || event.target.closest('.close'))) dialog.close();
 });
 $('#edit-boyle').onclick = () => { if (editing && !dialog.open) dialog.showModal(); };
 function syncEditorTools() {
-  $('#edit-boyle').hidden = !editing || index !== 9;
+  $('#edit-boyle').hidden = !editing || !slides[index].contains(dialog);
 }
 
 const atmosphereSurface = $('#particle-surface');
@@ -985,7 +1013,7 @@ worksheetView.addEventListener('keydown', event => {
   pan.y += event.key === 'ArrowUp' ? 30 : event.key === 'ArrowDown' ? -30 : 0;
   showWorksheet();
 });
-new ResizeObserver(() => { if (index === 12) showWorksheet(); }).observe(worksheetView);
+new ResizeObserver(() => { if (slides[index].contains(worksheetView)) showWorksheet(); }).observe(worksheetView);
 
 function finishText() {
   const field = $('[contenteditable=true]');
@@ -1013,7 +1041,7 @@ $('#edit').onclick = () => {
   $('#edit').textContent = editing ? '편집 ON' : '편집 OFF';
   $('#edit').setAttribute('aria-pressed', editing);
   syncEditorTools();
-  if (editing) video.pause();
+  if (editing) videos.forEach(video => video.pause());
   select(null);
   drag = null;
   refreshMotion();
@@ -1090,7 +1118,7 @@ document.addEventListener('keydown', event => {
       y + (event.key === 'ArrowDown' ? delta : event.key === 'ArrowUp' ? -delta : 0));
     return;
   }
-  if (dialog.open || event.target.closest('video, input, textarea, select')) return;
+  if (dialog.open || reviewDialog.open || event.target.closest('video, input, textarea, select')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     if (!event.repeat) advance(event.key === 'ArrowRight' ? 1 : -1);
@@ -1110,7 +1138,7 @@ $('#save').onclick = () => {
     slide.inert = position !== 0;
   });
   $$('[data-reveal]', clone).forEach(button => toggleReveal(button, false));
-  get('#boyle-dialog').removeAttribute('open');
+  $$('dialog[open]', clone).forEach(window => window.removeAttribute('open'));
   get('#syringe').setAttribute('aria-pressed', 'false');
   get('#syringe').setAttribute('aria-label', '주사기 실험 결과 보기');
   get('#atmosphere-stage').dataset.view = 'space';
