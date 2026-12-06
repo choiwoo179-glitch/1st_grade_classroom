@@ -278,7 +278,7 @@ dialog:not([open]) { display: none; }
 #review-trigger { font: inherit; font-weight: inherit; padding: 0 .15em; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: none; }
 #review-dialog { width: min(88vw, 840px); }
 .review-conclusion { font-size: var(--main); text-align: center; padding: .65em 0; }
-#s-goal .block-answer { min-height: 18dvh; font-size: var(--sub); }
+#s-goal .block-answer { min-height: 18dvh; min-width: 0; font-size: calc(var(--sub) * 2); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
 </style>
 <script>/**
  * @license
