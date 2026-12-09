@@ -46,6 +46,64 @@ dialog{width:min(1000px,92vw);max-height:91dvh;overflow:auto;border:1px solid va
 .next-class .next-astronaut{width:clamp(130px,25vw,360px);height:clamp(200px,49vh,560px);object-fit:contain;flex:0 1 auto;min-width:0}
 .next-class p{min-width:0}
 @media(max-width:680px){.next-class{flex-direction:row;gap:14px;padding:18px 12px;font-size:clamp(20px,5vw,32px)}.next-class .next-astronaut{width:42%;height:auto;max-height:45vh}.next-class p{flex:1}}
+@media screen and (orientation:portrait), screen and (max-width:760px){
+ :root{--main:clamp(22px,5.6vw,34px);--body:clamp(16px,4.1vw,23px)}
+ .slide{padding:68px 14px calc(86px + env(safe-area-inset-bottom));align-content:start;gap:16px;overflow-x:clip}
+ .slide:before{inset:6px;border-radius:18px}
+ .toolbar{top:8px;left:10px;right:10px;gap:5px;flex-wrap:wrap}
+ .toolbar button{font-size:12px;padding:6px 9px;border-radius:10px}
+ .toolbar .edit-help{position:fixed;left:10px;right:10px;top:48px;max-width:none;font-size:11px}
+ .nav{left:50%;right:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);translate:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:18px;max-width:calc(100vw - 16px)}
+ .nav button{padding:5px 10px;font-size:18px}
+ .nav output{font-size:12px}
+ .nav #fullscreen{font-size:11px;padding:6px 8px}
+ .progress{width:5px;height:24px;flex:none}
+ .screen-status{bottom:64px;right:14px;left:14px;max-width:none;text-align:center}
+ .eyebrow{flex-wrap:wrap;gap:6px 12px;margin-bottom:4px}
+ .kicker{margin-bottom:10px}
+ .cols,.hero .cols,.grid2,.grid3,.examples,.resultant,dialog .cols{grid-template-columns:minmax(0,1fr);gap:14px;height:auto}
+ .hero h1{font-size:clamp(30px,8.8vw,48px)}
+ .hero .sub{font-size:clamp(18px,5vw,28px);margin-top:12px}
+ .hero img{max-height:36dvh;margin:auto}
+ .card{padding:16px;border-radius:18px}
+ .reveal{padding:14px;min-height:68px;border-radius:16px}
+ .goal{grid-template-columns:1fr;min-height:22dvh;padding:18px;font-size:clamp(20px,5.2vw,30px)}
+ .blank>.answer{white-space:normal}
+ .reveal.blank{max-width:100%}
+ .examples .picture{padding:10px;border-radius:16px;min-height:140px}
+ .picture img{max-height:24dvh}
+ .wrong{font-size:84px}
+ .force-table{font-size:clamp(13px,3.5vw,18px);border-radius:16px}
+ .force-table td,.force-table th{padding:8px 6px;line-height:1.45}
+ .example-cell{height:auto}
+ .mini-images{flex-direction:column;height:auto;gap:6px}
+ .mini-images .mini{height:88px;flex:none}
+ .unit{padding:16px;line-height:1.85}
+ .push-stage{height:clamp(190px,30dvh,260px);min-height:180px}
+ .simulation-tools{flex-direction:column;align-items:stretch;gap:8px}
+ .diagram,.force-slide .diagram{height:auto;aspect-ratio:1000/420;min-height:175px}
+ .rangebox{width:100%}
+ .timerbar{flex-wrap:wrap;gap:6px}
+ .timerbar output{font-size:clamp(24px,6.5vw,34px);margin-right:6px}
+ .timerbar button,.ws-controls button{font-size:13px;padding:7px 10px}
+ .ws-controls{flex-wrap:wrap;gap:6px;padding:8px}
+ .ws-controls .sub{display:none}
+ .ws-view{height:clamp(250px,46dvh,450px)}
+ .ball{height:clamp(220px,42dvh,360px);min-height:210px}
+ .combine-stage{height:auto;min-height:clamp(210px,36dvh,340px)}
+ .combine-stage>.picture{width:100%;height:auto}
+ .combine-stage img{max-height:34dvh}
+ .combine-stage>.card{position:relative;inset:auto;width:100%;margin-top:10px;font-size:clamp(19px,5vw,28px)}
+ .resultant{min-height:0}
+ .resultant p{font-size:clamp(19px,5vw,28px)}
+ .resultant img{height:clamp(170px,28dvh,260px)}
+ .next-class{flex-direction:column;gap:16px;min-height:0;padding:18px 12px;text-align:center;font-size:clamp(21px,5.5vw,32px)}
+ .next-class .next-astronaut{width:min(68%,220px);height:auto;max-height:34dvh}
+ .appliances{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ dialog{padding:16px;border-radius:18px}
+ dialog .modal-body{font-size:clamp(16px,4.2vw,22px)}
+ dialog .force-table{font-size:clamp(13px,3.5vw,18px)}
+}
 </style></head><body class=""><div class="toolbar"><button id="screen-awake" type="button" title="화면 꺼짐 방지">화면 유지</button><button id="edit" aria-pressed="false">편집 OFF</button><button id="save">HTML 저장</button><span class="edit-help">드래그: 이동 · 방향키: 1px (Shift: 10px) · Ctrl+더블클릭: 글 수정 · Shift+Enter: 줄바꿈 · Esc: 완료</span></div><main><section class="slide hero" aria-label="1번 슬라이드" aria-hidden="true" inert=""><header><div class="eyebrow">5단원 · 힘의 작용 <span>01</span></div></header><div class="content"><div class="cols"><div><p class="kicker" data-move="1">중학교 과학 · 1차시</p><h1 data-move="1">5단원<br><strong>힘의 작용</strong></h1><p class="sub" data-move="1">(1) 힘이라는 건 무엇을 말할까?</p></div><div class="card" data-move="1"><img data-asset="https://cdn.phototourl.com/member/2026-10-11-3f20f049-245f-4b1f-be08-58c4e152408d.webp" alt="상자를 미는 사람" class="photo" draggable="false" data-move="1"></div></div></div></section>
 <section class="slide" aria-label="2번 슬라이드" aria-hidden="true" inert=""><header><div class="eyebrow">5단원 · 힘의 작용 <span>02</span></div><h2 data-move="1">학습 목표</h2></header><div class="content"><button class="reveal goal" aria-label="학습 목표 공개" aria-expanded="false" data-move="1"><span class="answer">과학에서의 <strong>힘</strong>과 <strong>합력</strong>이 무엇인지 설명할 수 있다.</span></button></div></section>
 <section class="slide" aria-label="3번 슬라이드" aria-hidden="true" inert=""><header><div class="eyebrow">5단원 · 힘의 작용 <span>03</span></div><h2 data-move="1">“힘”이라는 말을 언제 들어볼 수 있나요?</h2><p class="sub" data-move="1">여러 상황 속에서 쓰이는 "힘"이라는 말을 찾아 봅시다.</p></header><div class="content"><div class="grid3 examples"><button class="picture reveal" aria-label="그림 1 공개 또는 숨기기" data-move="1" aria-expanded="false"><img data-asset="https://cdn.phototourl.com/member/2026-10-11-a71eeee7-fd06-499c-b616-9979a24f0fe9.png" alt="힘의 뜻을 생각해 보는 그림 1" class="answer floating" draggable="false" data-move="1"><span class="wrong" aria-hidden="true">×</span></button><button class="picture reveal" aria-label="그림 2 공개 또는 숨기기" data-move="1" aria-expanded="false"><img data-asset="https://cdn.phototourl.com/member/2026-10-11-f6e0c830-b857-4c67-8460-137ea8911411.png" alt="힘의 뜻을 생각해 보는 그림 2" class="answer floating" draggable="false" data-move="1"><span class="wrong" aria-hidden="true">×</span></button><button class="picture reveal" aria-label="그림 3 공개 또는 숨기기" data-move="1" aria-expanded="false"><img data-asset="https://cdn.phototourl.com/member/2026-10-11-b72deadd-c3aa-481c-968f-b70bbe50f31c.png" alt="힘의 뜻을 생각해 보는 그림 3" class="answer floating" draggable="false" data-move="1"><span class="wrong" aria-hidden="true">×</span></button></div></div></section>
