@@ -20,6 +20,51 @@ button:hover,a:hover{box-shadow:0 5px 18px #4569ad23}.controls button[aria-press
 @media(max-height:790px) and (min-width:781px){.slide{padding-top:73px;padding-bottom:26px;gap:12px}.lab-card canvas{height:min(35vh,265px)}.press-scene{width:min(100%,390px)}.press-scene canvas{height:auto}#s6 .particle-card canvas{height:24vh}#worksheet-view{height:51vh}}
 
 .state-controls button{transition:box-shadow .16s,border-color .16s}.state-controls button[aria-pressed=true]:hover{background:#3d609e;color:white}
+@media screen and (orientation:portrait), screen and (max-width:780px){
+ :root{--main:clamp(21px,5.4vw,32px);--sub:clamp(16px,4.1vw,23px)}
+ .slide{padding:68px 14px calc(86px + env(safe-area-inset-bottom));align-content:start;gap:14px;overflow-x:clip}
+ .slide:before{inset:6px;border-radius:18px}
+ .toolbar{top:8px;left:10px;right:10px;gap:5px;flex-wrap:wrap;font-size:12px}
+ .toolbar button{padding:6px 9px;font-size:12px;border-radius:10px}
+ .toolbar .help{position:fixed;top:48px;left:10px;right:10px;max-width:none;font-size:11px}
+ .nav{left:50%;right:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));translate:none;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:18px;font-size:12px;max-width:calc(100vw - 16px)}
+ .nav button{font-size:18px;padding:5px 10px}
+ .nav .small{font-size:11px;padding:6px 8px}
+ .progress{width:5px;height:24px;flex:none}
+ #status{bottom:64px;left:14px;right:14px;max-width:none;text-align:center}
+ .eyebrow{flex-wrap:wrap;gap:6px 12px;margin-bottom:8px}
+ .eyebrow span{display:inline;font-size:11px}
+ .cols,.experiment-cols,.charles,.state-comparison,.balloon-pair{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hero h1{font-size:clamp(30px,8.6vw,48px)}
+ .hero .sub{font-size:clamp(19px,5vw,28px);margin-top:12px}
+ .hero img{height:clamp(190px,34dvh,320px)}
+ .card{padding:16px;border-radius:18px}
+ .goal{min-height:20dvh;font-size:clamp(20px,5.2vw,30px);padding:18px}
+ .blank{max-width:100%}
+ .blank .answer{white-space:normal}
+ .lab-card canvas{height:clamp(170px,28dvh,250px)}
+ #s6 .particle-card canvas{height:clamp(160px,25dvh,230px)}
+ .press-scene{width:min(100%,420px)}
+ .press-scene canvas{height:auto}
+ .direction-text,.side-answer{font-size:clamp(16px,4.3vw,24px);min-height:110px}
+ .state-controls{gap:6px}
+ .state-controls button{min-width:60px;padding:7px 10px;font-size:13px}
+ .state-sample canvas{height:135px}
+ .compare-balloon{padding:8px;font-size:clamp(15px,4vw,19px)}
+ .compare-balloon canvas{width:100%;height:auto}
+ .chart img{height:clamp(160px,28dvh,250px)}
+ .charles img{height:clamp(180px,32dvh,290px)}
+ .lesson-timer{gap:6px}
+ .lesson-timer output{width:100%;margin:0;font-size:clamp(26px,7vw,36px)}
+ .lesson-timer button{font-size:13px;padding:7px 10px}
+ .worksheet-tools{gap:6px;padding:8px;font-size:12px;flex-wrap:wrap}
+ .worksheet-tools button{padding:6px 9px}
+ #worksheet-view{height:clamp(250px,46dvh,440px)}
+ .schedule{font-size:clamp(12px,3.3vw,16px)}
+ .schedule th,.schedule td{padding:9px 4px}
+ dialog{padding:16px;border-radius:18px}
+ .modal-copy{font-size:clamp(17px,4.4vw,24px)}
+}
 </style></head><body class="">
 <div class="toolbar"><button id="screen-awake" type="button" data-state="active" title="수업자료가 보이는 동안 화면이 꺼지지 않도록 유지합니다.">화면 유지 중</button><button id="edit" type="button" aria-pressed="false">편집 OFF</button><button id="save" type="button">HTML 저장</button><span class="help">드래그: 이동 · 방향키: 1px / Shift: 10px · Ctrl+더블클릭: 글 수정 · Esc: 종료</span></div>
 <nav class="nav" aria-label="슬라이드 이동"><button id="prev" aria-label="이전 슬라이드">↑</button><output id="counter" aria-live="polite">11 / 11</output><div class="progress" aria-hidden="true"><i style="height: 100%;"></i></div><button id="next" aria-label="다음 슬라이드" disabled="">↓</button><button id="fullscreen" class="small">전체 화면</button></nav><div id="status" role="status"></div>

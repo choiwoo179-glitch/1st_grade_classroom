@@ -1126,6 +1126,44 @@ body[data-theme="u2"] .organelle-btns button[aria-pressed=true] {
 body[data-theme="u2"] #s18 .kingdom-head { border-bottom-color: #bedbcf; }
 body[data-theme="u2"] .darwin-photo { box-shadow: 0 10px 28px rgba(35, 72, 64, .12); }
 
+@media screen and (orientation: portrait), screen and (max-width: 780px) {
+  .slide { padding: 72px 14px calc(86px + env(safe-area-inset-bottom)); align-content: start; gap: 14px; overflow-x: clip; }
+  .slide::before { inset: 6px; border-radius: 18px; }
+  .toolbar { top: 8px; left: 10px; right: 10px; max-width: none; gap: 5px; flex-wrap: wrap; }
+  .toolbar button { padding: 6px 8px; font-size: 11.5px; border-radius: 10px; }
+  .toolbar .help { position: fixed; top: 50px; left: 10px; right: 10px; max-width: none; font-size: 11px; }
+  .nav { left: 50%; right: auto; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); translate: none; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 5px; padding: 5px 8px; border-radius: 18px; max-width: calc(100vw - 12px); }
+  .nav button { padding: 4px 8px; font-size: 16px; min-width: 34px; min-height: 34px; }
+  .nav .small { font-size: 10.5px; padding: 5px 6px; min-width: auto; }
+  .nav output { font-size: 11.5px; }
+  .progress { width: 5px; height: 22px; flex: none; }
+  #status { bottom: 62px; left: 50%; right: auto; transform: translateX(-50%); max-width: calc(100vw - 24px); text-align: center; }
+  .slide h2 { font-size: clamp(20px, 5.2vw, 31px); }
+  .hero h1 { font-size: clamp(30px, 8.6vw, 48px); }
+  .hero .cols, .two-cols, .pair-grid, .grid-2x2, .balloon-layout, .cells3-grid, .drop-zones, .force-label-row, .toc-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .kingdom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card, .emphasis-card, .formula-card, .quiz-card, .force-card, .force-arrow-card, .cell-lab-card, .cell-type-card, .level-card { padding: 14px; border-radius: 18px; }
+  .blank { max-width: 100%; }
+  .blank .answer { white-space: normal; }
+  .balloon-stage { order: -1; height: clamp(220px, 34dvh, 320px); }
+  .speech-bubble::after { display: none; }
+  .fraction-eq { font-size: clamp(26px, 7.5vw, 44px); }
+  #gas-lab-root { aspect-ratio: auto; height: auto; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 18px; }
+  #gas-lab-root .lab-canvas { position: relative; inset: auto; width: 100%; height: clamp(230px, 38dvh, 360px); border-radius: 12px; }
+  #gas-lab-root .lab-header, #gas-lab-root .lab-hud, #gas-lab-root .lab-actions, #gas-lab-root .lab-hint { position: static; inset: auto; min-width: 0; max-width: 100%; width: 100%; transform: none; }
+  #gas-lab-root .lab-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+  .hotspot-stage { overflow: visible; }
+  .hotspot-bubble { left: 50% !important; right: auto !important; top: auto !important; bottom: 8px !important; transform: translateX(-50%) !important; min-width: 0; width: calc(100% - 16px); max-width: 420px; font-size: clamp(13px, 3.6vw, 17px); padding: 10px 12px; z-index: 12; }
+  .cell-stage-wrap { height: clamp(230px, 36dvh, 340px); }
+  .cell-mini-stage { height: clamp(160px, 26dvh, 220px); }
+  .level-flow { flex-direction: column; gap: 8px; }
+  .level-arrow { transform: rotate(90deg); }
+  dialog { padding: 16px; border-radius: 18px; }
+}
+@media screen and (max-width: 560px) {
+  .kingdom-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
   </style>
   <script>
 /**
@@ -2503,10 +2541,11 @@ body[data-theme="u2"] .darwin-photo { box-shadow: 0 10px 28px rgba(35, 72, 64, .
     ui.btnResetAll.onclick = (e) => { e.stopPropagation(); resetAll(false); };
 
     function resize() {
-      const w = rootEl.clientWidth, h = rootEl.clientHeight;
+      const w = canvas.clientWidth || rootEl.clientWidth, h = canvas.clientHeight || rootEl.clientHeight;
       if (w <= 0 || h <= 0) return;
       camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
     }
+    new ResizeObserver(resize).observe(canvas);
     new ResizeObserver(resize).observe(rootEl);
     resize();
 

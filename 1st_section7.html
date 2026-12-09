@@ -185,6 +185,147 @@ html,body{margin:0;height:100%;background:#03050d;overflow:hidden;font-family:"P
 .p6-note-box{padding:14px 16px;border-radius:13px;background:#0f1833;border:1px solid #293c70;border-left:4px solid #ffd36b;font-size:14.5px;line-height:1.58;color:#e3ebfb;word-break:keep-all}
 .p6-supp-box{padding:13px 15px;border-radius:13px;background:#0e162e;border:1px solid #253663;border-left:4px solid #3bf4dc;font-size:13.8px;line-height:1.55;color:#cedaf5;word-break:keep-all}
 .p6-supp-title{font-size:12.5px;font-weight:800;color:#5ffbe8;margin-bottom:4px}
+
+/* ===================== PORTRAIT / MOBILE RESPONSIVE MODE (9:16 ~ 9:18) ===================== */
+html.portrait,body.portrait{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.portrait{display:flex;justify-content:center;align-items:flex-start;background:#03050d}
+body.portrait #app{position:relative;left:auto;top:auto;width:100%;max-width:640px;height:auto;min-height:100dvh;transform:none !important;box-shadow:0 0 48px rgba(0,0,0,.65);overflow:visible;display:flex;flex-direction:column}
+
+/* 상단 통합 내비게이션 (세로 화면 재배치) */
+body.portrait #top-nav{position:sticky;top:0;left:auto;width:100%;height:auto;padding:8px 10px 7px;flex-wrap:wrap;gap:6px 8px;background:rgba(9,15,36,.96);backdrop-filter:blur(8px)}
+body.portrait .nav-brand{order:1;padding:4px 10px;font-size:13px;border-radius:8px}
+body.portrait .nav-step{order:2;margin-left:auto;gap:4px}
+body.portrait .nav-arrow{height:30px;padding:0 9px;font-size:12px;border-radius:7px}
+body.portrait .nav-count{font-size:12px;min-width:36px}
+body.portrait .nav-tabs{order:3;flex:none;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;gap:5px;padding-bottom:2px;scrollbar-width:none}
+body.portrait .nav-tabs::-webkit-scrollbar{display:none}
+body.portrait .nav-tab{height:32px;padding:0 10px;font-size:12.5px;border-radius:8px;gap:5px;flex-shrink:0}
+body.portrait .nav-tab .num{width:18px;height:18px;font-size:11px;border-radius:5px}
+
+/* 페이지 공통 세로 스택 */
+body.portrait .page{position:relative;left:auto;top:auto;width:100%;height:auto;flex:1;padding:10px 12px 18px;overflow:visible}
+body.portrait .page.active{display:flex;flex-direction:column;gap:9px}
+body.portrait .p-head{position:static;left:auto;top:auto;right:auto;flex-direction:column;align-items:flex-start;gap:3px}
+body.portrait .p-title{font-size:18px;white-space:normal;word-break:keep-all;line-height:1.3}
+body.portrait .p-sub{font-size:12.5px;line-height:1.45}
+body.portrait .c-btn{height:33px;padding:0 10px;font-size:12.5px;border-radius:8px;gap:4px}
+body.portrait .p-note{position:static;left:auto;bottom:auto;font-size:11.5px;line-height:1.45;margin-top:2px}
+
+/* 공통 말풍선: 세로 화면에서는 캔버스 아래 설명 카드로 자연스럽게 배치 */
+body.portrait .bubble{position:static;left:auto !important;top:auto !important;max-width:none;min-width:0;width:100%;padding:12px 14px;border-radius:13px;box-shadow:0 8px 24px rgba(0,0,0,.45),0 0 14px rgba(255,211,107,.16)}
+body.portrait .bubble.hidden{display:none}
+body.portrait .bubble-title{font-size:15.5px;flex-wrap:wrap;gap:6px}
+body.portrait .bubble-tag{font-size:11px;padding:2px 7px}
+body.portrait .bubble-body{font-size:13.5px;line-height:1.55}
+body.portrait .bubble-meta{font-size:12.5px;gap:5px 8px;margin-top:8px;padding-top:7px}
+body.portrait .bubble-foot{font-size:11px}
+
+/* PAGE 1 세로 재배치 */
+body.portrait #p1-bar{position:static;left:auto;top:auto;width:100%;flex-wrap:wrap;gap:5px;align-items:stretch}
+body.portrait .p1-grp{flex-wrap:wrap;gap:4px;padding:4px 6px;border-radius:10px;flex:1 1 auto}
+body.portrait .p1-grp:first-child{flex:0 0 auto}
+body.portrait .p1-glabel{font-size:11px;padding:0 2px}
+body.portrait #p1-bar .c-btn{height:29px;padding:0 8px;font-size:12px}
+body.portrait #p1-wrap{position:static;left:auto;top:auto;width:100%;height:auto;border-radius:14px;display:flex;flex-direction:column;gap:8px;padding:0;background:transparent;border:0;overflow:visible}
+body.portrait #p1-cv{width:100%;height:auto;aspect-ratio:1440 / 1120;border-radius:13px;border:1px solid #223057;background:#040714}
+body.portrait .p1-hud{position:static;left:auto;bottom:auto;flex-wrap:wrap;gap:6px}
+body.portrait .p1-hint{font-size:11.5px;padding:6px 10px;flex:1 1 100%;text-align:center}
+
+/* PAGE 2 세로 재배치 */
+body.portrait #p2-bar{position:static;left:auto;top:auto;width:100%;flex-wrap:wrap;gap:5px;align-items:stretch}
+body.portrait .p2-grp{flex-wrap:wrap;gap:4px;padding:4px 7px;border-radius:10px;flex:1 1 auto}
+body.portrait .p2-glabel{font-size:11px;padding:0 2px}
+body.portrait #p2-bar .c-btn{height:30px;padding:0 9px;font-size:12px}
+body.portrait #p2-clear{margin-left:0 !important;flex:0 0 auto;align-self:center}
+body.portrait #p2-stage-wrap{position:static;left:auto;top:auto;width:100%;height:auto;display:flex;flex-direction:column;gap:8px;background:transparent;border:0;overflow:visible}
+body.portrait #p2-cv{width:100%;height:auto;aspect-ratio:2020 / 1456;border-radius:13px;border:1px solid #23315b;background:#040611}
+body.portrait #p2-hud{position:static;left:auto;bottom:auto;flex-wrap:wrap;gap:6px}
+body.portrait #p2-hud .p1-hint{flex:1 1 auto;text-align:center}
+body.portrait #p2-side{position:static;left:auto;top:auto;width:100%;height:auto;overflow:visible;padding:14px 15px;gap:10px;border-radius:13px}
+body.portrait .p2-card-badge{font-size:12px;padding:4px 10px}
+body.portrait .p2-card-title{font-size:19px}
+body.portrait .p2-card-text{font-size:14px;line-height:1.6}
+body.portrait .p2-subbox{padding:11px 13px;font-size:13px;line-height:1.52}
+body.portrait .p2-impact-item{padding:9px 11px}
+body.portrait .p2-impact-item strong{font-size:13.5px}
+body.portrait .p2-impact-item span{font-size:13px}
+body.portrait #p2-cycle-cv{width:100%;height:auto;aspect-ratio:888 / 420}
+
+/* PAGE 3 세로 재배치 */
+body.portrait #page-3 .p3-stage{width:100%;height:auto;display:flex;flex-direction:column;gap:9px;background:transparent}
+body.portrait #page-3 h1{position:static;left:auto;top:auto;font-size:19px;line-height:1.3}
+body.portrait #page-3 .guide{position:static;left:auto;top:auto;font-size:12.5px;line-height:1.45}
+body.portrait #page-3 #p3-obs{position:static;left:auto;top:auto;width:100%;height:auto;aspect-ratio:2000 / 1400;border-radius:12px;border:1px solid #223057}
+body.portrait #page-3 .ctl{position:static;left:auto;top:auto;width:100%;flex-wrap:wrap;gap:6px}
+body.portrait #page-3 .btn{height:35px;min-width:35px;padding:0 10px;font-size:13px;border-radius:8px;gap:6px}
+body.portrait #page-3 .turn{width:38px;font-size:15px}
+body.portrait #page-3 .dir-seg{height:35px;border-radius:8px;padding:2px;gap:2px}
+body.portrait #page-3 .dir-seg button{width:32px;font-size:13px}
+body.portrait #page-3 .toggle-btn{padding:0 9px 0 10px}
+body.portrait #page-3 .t-track{width:34px;height:19px}
+body.portrait #page-3 .t-knob{width:13px;height:13px}
+body.portrait #page-3 .toggle-btn[aria-checked=true] .t-knob{transform:translateX(15px)}
+body.portrait #page-3 .clock{font-size:13.5px;margin-left:auto}
+body.portrait #page-3 .side{position:static;left:auto;top:auto;width:100%;display:flex;flex-direction:column;gap:8px}
+body.portrait #page-3 .seg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px;border-radius:10px}
+body.portrait #page-3 .seg button{height:34px;font-size:12.5px;border-radius:7px;padding:0 6px}
+body.portrait #page-3 #p3-sph{width:min(100%,320px);height:auto;aspect-ratio:1 / 1;margin:2px auto 0;border:1px solid #223057}
+body.portrait #page-3 .cap{margin:2px 0 0;font-size:13.5px;line-height:1.52;min-height:0}
+body.portrait #page-3 .principle-box{margin-top:0;padding:10px 12px}
+body.portrait #page-3 .principle-title{font-size:12px}
+body.portrait #page-3 .principle-text{font-size:13.5px;line-height:1.5}
+body.portrait #page-3 .note{position:static;left:auto;top:auto;font-size:11.5px;line-height:1.45}
+
+/* PAGE 4 세로 재배치 */
+body.portrait #p4-wrap{position:static;left:auto;top:auto;width:100%;height:auto;border-radius:13px}
+body.portrait #p4-cv{width:100%;height:auto;aspect-ratio:2060 / 1412}
+body.portrait #p4-ctl{position:static;left:auto;top:auto;width:100%;flex-direction:column;align-items:stretch;gap:6px}
+body.portrait #p4-auto{width:100%;height:34px}
+body.portrait .p4-months{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px;border-radius:10px}
+body.portrait .p4-months button{height:31px;font-size:12px;padding:0}
+body.portrait #p4-side{position:static;left:auto;top:auto;width:100%;height:auto;gap:9px}
+body.portrait .p4-stat{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+body.portrait .p4-stat-label{font-size:11.5px;margin-bottom:2px}
+body.portrait .p4-month-big{font-size:23px;gap:8px}
+body.portrait .p4-season-pill{font-size:13px;padding:2px 9px}
+body.portrait .p4-grid2{gap:8px}
+body.portrait .p4-const-card{padding:11px 12px;border-radius:12px}
+body.portrait .p4-const-name{font-size:18px;margin-top:2px}
+body.portrait .p4-sky-box{padding:11px 12px;border-radius:12px;flex:none}
+body.portrait #p4-sky-cv{width:100%;height:auto;aspect-ratio:864 / 504}
+body.portrait .p4-principle{padding:11px 13px;font-size:13.5px;line-height:1.52}
+
+/* PAGE 5 세로 재배치 */
+body.portrait #p5-wrap{position:static;left:auto;top:auto;width:100%;height:auto;border-radius:13px}
+body.portrait #p5-cv{width:100%;height:auto;aspect-ratio:2080 / 1412}
+body.portrait #p5-ctl{position:static;left:auto;top:auto;width:100%;flex-wrap:wrap;gap:6px}
+body.portrait #p5-ctl .c-btn{height:34px;padding:0 11px;font-size:13px;flex:1 1 auto}
+body.portrait .p5-lunar-pill{margin-left:auto;height:34px;padding:0 12px;font-size:13.5px;gap:6px;border-radius:9px}
+body.portrait #p5-side{position:static;left:auto;top:auto;width:100%;height:auto;gap:9px}
+body.portrait .p5-win{padding:12px;border-radius:13px;gap:8px}
+body.portrait .p5-win-title{font-size:13.5px}
+body.portrait .p5-phase-badge{font-size:14.5px}
+body.portrait #p5-moon-cv{width:min(210px,58vw);height:auto;aspect-ratio:1 / 1}
+body.portrait .p5-desc{padding:12px 13px;font-size:13.5px;line-height:1.58;min-height:0}
+body.portrait .p5-principle{padding:11px 13px;font-size:13px;line-height:1.52}
+
+/* PAGE 6 세로 재배치 */
+body.portrait #p6-wrap{position:static;left:auto;top:auto;width:100%;height:auto;border-radius:13px}
+body.portrait #p6-cv{width:100%;height:auto;aspect-ratio:2080 / 1412}
+body.portrait #p6-ctl{position:static;left:auto;top:auto;width:100%;flex-wrap:wrap;gap:6px}
+body.portrait #p6-ctl .c-btn.mode{height:37px;padding:0 16px;font-size:14.5px;flex:1 1 0}
+body.portrait #p6-anim{height:37px;flex:1 1 auto}
+body.portrait .p6-slider-wrap{margin-left:0;width:100%;height:38px;padding:0 12px;font-size:12.5px;gap:8px}
+body.portrait .p6-slider-wrap input[type="range"]{flex:1;width:auto;min-width:100px}
+body.portrait #p6-side{position:static;left:auto;top:auto;width:100%;height:auto;gap:9px}
+body.portrait .p6-align{padding:11px 12px;border-radius:12px}
+body.portrait .p6-align-label{font-size:12px;margin-bottom:6px}
+body.portrait .p6-order{font-size:14.5px;gap:6px;flex-wrap:wrap}
+body.portrait .p6-chip{padding:4px 10px;border-radius:8px}
+body.portrait #p6-view-cv{width:min(220px,62vw);height:auto;aspect-ratio:640 / 560}
+body.portrait .p6-note-box{padding:11px 13px;font-size:13.5px;line-height:1.52}
+body.portrait .p6-supp-box{padding:11px 13px;font-size:12.5px;line-height:1.5}
+body.portrait .p6-supp-title{font-size:12px}
 </style>
 </head>
 <body>
@@ -477,16 +618,31 @@ const App = (() => {
  const nextBtn = document.getElementById("nav-next");
  const countEl = document.getElementById("nav-count");
  const controllers = {};
+ const layoutListeners = [];
  let activePage = 1;
+ let portraitMode = false;
 
  function fit() {
-  const s = Math.min(window.innerWidth / 1600, window.innerHeight / 956);
-  const ox = Math.max(0, (window.innerWidth - 1600 * s) / 2);
-  const oy = Math.max(0, (window.innerHeight - 956 * s) / 2);
-  appEl.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
-  appEl.dataset.s = String(s);
+  const nextPortrait = window.innerHeight > window.innerWidth;
+  const changed = nextPortrait !== portraitMode;
+  portraitMode = nextPortrait;
+  document.documentElement.classList.toggle("portrait", portraitMode);
+  document.body.classList.toggle("portrait", portraitMode);
+  if (portraitMode) {
+   appEl.style.transform = "none";
+   appEl.dataset.s = "1";
+  } else {
+   const s = Math.min(window.innerWidth / 1600, window.innerHeight / 956);
+   const ox = Math.max(0, (window.innerWidth - 1600 * s) / 2);
+   const oy = Math.max(0, (window.innerHeight - 956 * s) / 2);
+   appEl.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+   appEl.dataset.s = String(s);
+   if (changed) window.scrollTo(0, 0);
+  }
+  if (changed) layoutListeners.forEach(fn => fn(portraitMode));
  }
  window.addEventListener("resize", fit);
+ window.addEventListener("orientationchange", () => setTimeout(fit, 60));
  fit();
 
  function register(num, ctrl) {
@@ -507,6 +663,13 @@ const App = (() => {
   prevBtn.disabled = num === 1;
   nextBtn.disabled = num === 6;
   countEl.textContent = `${num} / 6`;
+  if (portraitMode) {
+   const activeTab = tabs[num - 1];
+   if (activeTab && activeTab.scrollIntoView) {
+    activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+   }
+   window.scrollTo(0, 0);
+  }
   const ctrl = controllers[num];
   if (ctrl) {
    if (!ctrl._mounted && ctrl.mount) { ctrl.mount(); ctrl._mounted = true; }
@@ -534,6 +697,8 @@ const App = (() => {
   go,
   getActive: () => activePage,
   getScale: () => parseFloat(appEl.dataset.s || "1"),
+  isPortrait: () => portraitMode,
+  onLayoutChange: fn => { layoutListeners.push(fn); },
   canvasXY(cv, clientX, clientY) {
    const r = cv.getBoundingClientRect();
    return [
@@ -904,6 +1069,12 @@ const U3D = (() => {
   }
   bub.classList.remove("hidden");
 
+  if (App.isPortrait()) {
+   bub.style.left = "";
+   bub.style.top = "";
+   return;
+  }
+
   // 캔버스 내부 좌표(1520x730 CSS px)로 클램핑 배치
   const cssX = anchorX / 2, cssY = anchorY / 2;
   const bw = bub.offsetWidth || 360, bh = bub.offsetHeight || 190;
@@ -957,7 +1128,7 @@ const U3D = (() => {
   if (!selectedId) document.getElementById("p1-bubble").classList.add("hidden");
  }
 
- function drawOrbit(cam, radius, inc, color, lw) {
+ function drawOrbit(cam, radius, inc, color, lw, fov = 1550) {
   const N = 96;
   g.strokeStyle = color;
   g.lineWidth = lw;
@@ -966,7 +1137,7 @@ const U3D = (() => {
   for (let i = 0; i <= N; i++) {
    const a = (i / N) * Math.PI * 2;
    const p = [Math.cos(a) * radius, Math.sin(a) * radius * Math.sin(inc), Math.sin(a) * radius * Math.cos(inc)];
-   const pr = U3D.project(p, cam, W, H, 1550);
+   const pr = U3D.project(p, cam, W, H, fov);
    if (!pr) { started = false; continue; }
    if (!started) { g.moveTo(pr.x, pr.y); started = true; }
    else g.lineTo(pr.x, pr.y);
@@ -974,7 +1145,7 @@ const U3D = (() => {
   g.stroke();
  }
 
- function drawRingHalf(cam, center, rIn, rOut, col, front) {
+ function drawRingHalf(cam, center, rIn, rOut, col, front, fov = 1550) {
   // 토성·천왕성·해왕성 고리(뒤/앞 절반 분리 렌더링으로 정확한 3D 가림 처리)
   const N = 40;
   const tilt = 0.36;
@@ -985,11 +1156,11 @@ const U3D = (() => {
    const ix = Math.cos(a) * rIn,  iz = Math.sin(a) * rIn;
    const pO = [center[0] + ox, center[1] + oz * Math.sin(tilt), center[2] + oz * Math.cos(tilt)];
    const pI = [center[0] + ix, center[1] + iz * Math.sin(tilt), center[2] + iz * Math.cos(tilt)];
-   const prO = U3D.project(pO, cam, W, H, 1550);
-   const prI = U3D.project(pI, cam, W, H, 1550);
+   const prO = U3D.project(pO, cam, W, H, fov);
+   const prI = U3D.project(pI, cam, W, H, fov);
    if (prO && prI) { ptsOut.push(prO); ptsIn.push(prI); }
   }
-  const cPr = U3D.project(center, cam, W, H, 1550);
+  const cPr = U3D.project(center, cam, W, H, fov);
   if (!cPr) return;
   g.fillStyle = col;
   for (let i = 0; i < ptsOut.length - 1; i++) {
@@ -1043,13 +1214,14 @@ const U3D = (() => {
   g.fillRect(0, 0, W, H);
   U3D.drawStars(g, stars, W, H, now * 0.001);
 
+  const isP = App.isPortrait();
   const cam = U3D.makeCam(yaw, pitch, dist);
-  const fov = 1550;
+  const fov = isP ? 820 : 1550;
 
   // 행성 및 왜소행성 궤도선
   for (const p of PLANETS) {
    const isSel = selectedId === p.id;
-   drawOrbit(cam, p.orbit, p.inc || 0, isSel ? "rgba(255,225,80,0.75)" : "rgba(110,145,225,0.22)", isSel ? 3.5 : 1.6);
+   drawOrbit(cam, p.orbit, p.inc || 0, isSel ? "rgba(255,225,80,0.75)" : "rgba(110,145,225,0.22)", isSel ? 3.5 : 1.6, fov);
   }
   // 혜성 타원 궤도선
   g.strokeStyle = selectedId === "comet" ? "rgba(95,251,232,0.85)" : "rgba(110,200,235,0.22)";
@@ -1066,8 +1238,8 @@ const U3D = (() => {
 
   // 소행성대 강조 띠 (소행성 선택 시)
   if (selectedId === "asteroid") {
-   drawOrbit(cam, 336, 0, "rgba(255,225,0,0.6)", 3);
-   drawOrbit(cam, 376, 0, "rgba(255,225,0,0.6)", 3);
+   drawOrbit(cam, 336, 0, "rgba(255,225,0,0.6)", 3, fov);
+   drawOrbit(cam, 376, 0, "rgba(255,225,0,0.6)", 3, fov);
   }
 
   // 모든 3D 천체 수집 후 z-정렬(먼 것부터 그리기)
@@ -1122,11 +1294,11 @@ const U3D = (() => {
     hitList.push({ id: "sun", x: pr.x, y: pr.y, r: r * 1.15 });
     if (selectedId === "sun") { drawHighlightReticle(pr.x, pr.y, r * 1.12, now); selAnchor = [pr.x, pr.y]; }
    } else if (it.kind === "planet") {
-    if (it.def.ring) drawRingHalf(cam, it.pos, it.def.r * it.def.ring[0], it.def.r * it.def.ring[1], it.def.ring[2], false);
+    if (it.def.ring) drawRingHalf(cam, it.pos, it.def.r * it.def.ring[0], it.def.r * it.def.ring[1], it.def.ring[2], false, fov);
     const l2d = sunPr ? [sunPr.x - pr.x, sunPr.y - pr.y] : [1, 0];
     const len = Math.hypot(l2d[0], l2d[1]) || 1;
     U3D.drawLitPlanet(g, pr.x, pr.y, r, it.def.style, [l2d[0] / len, l2d[1] / len]);
-    if (it.def.ring) drawRingHalf(cam, it.pos, it.def.r * it.def.ring[0], it.def.r * it.def.ring[1], it.def.ring[2], true);
+    if (it.def.ring) drawRingHalf(cam, it.pos, it.def.r * it.def.ring[0], it.def.r * it.def.ring[1], it.def.ring[2], true, fov);
 
     // 지구 주변 달 궤도선 얇게 표시
     if (it.id === "earth") {
@@ -1141,24 +1313,24 @@ const U3D = (() => {
      g.stroke();
     }
 
-    hitList.push({ id: it.id, x: pr.x, y: pr.y, r: Math.max(r + 14, 24) });
-    g.font = (selectedId === it.id ? "800 28px" : "600 23px") + " Pretendard,sans-serif";
+    hitList.push({ id: it.id, x: pr.x, y: pr.y, r: Math.max(r + (isP ? 24 : 14), isP ? 46 : 24) });
+    g.font = (selectedId === it.id ? (isP ? "800 38px" : "800 28px") : (isP ? "600 31px" : "600 23px")) + " Pretendard,sans-serif";
     g.fillStyle = selectedId === it.id ? "#ffe100" : "rgba(225,235,255,0.86)";
     g.textAlign = "center";
-    g.fillText(it.name, pr.x, pr.y + r + 28);
+    g.fillText(it.name, pr.x, pr.y + r + (isP ? 36 : 28));
     g.textAlign = "left";
     if (selectedId === it.id) { drawHighlightReticle(pr.x, pr.y, r, now); selAnchor = [pr.x, pr.y]; }
    } else if (it.kind === "moon") {
     const l2d = sunPr ? [sunPr.x - pr.x, sunPr.y - pr.y] : [1, 0];
     const len = Math.hypot(l2d[0], l2d[1]) || 1;
     U3D.drawLitPlanet(g, pr.x, pr.y, r, { hi: "#f0f2f8", mid: "#aeb4c2", dark: "#444854" }, [l2d[0] / len, l2d[1] / len]);
-    hitList.push({ id: "satellite", x: pr.x, y: pr.y, r: 22 });
+    hitList.push({ id: "satellite", x: pr.x, y: pr.y, r: isP ? 40 : 22 });
     if (selectedId === "satellite") {
      drawHighlightReticle(pr.x, pr.y, r + 6, now);
      selAnchor = [pr.x, pr.y];
-     g.font = "800 26px Pretendard,sans-serif";
+     g.font = (isP ? "800 34px" : "800 26px") + " Pretendard,sans-serif";
      g.fillStyle = "#5ffbe8"; g.textAlign = "center";
-     g.fillText("위성(달)", pr.x, pr.y - r - 22);
+     g.fillText("위성(달)", pr.x, pr.y - r - (isP ? 26 : 22));
      g.textAlign = "left";
     }
    } else if (it.kind === "rock") {
@@ -1212,11 +1384,11 @@ const U3D = (() => {
     cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.4, "#9ef6ff"); cg.addColorStop(1, "rgba(120,220,255,0)");
     g.fillStyle = cg;
     g.beginPath(); g.arc(pr.x, pr.y, r * 2.4, 0, Math.PI * 2); g.fill();
-    hitList.push({ id: "comet", x: pr.x, y: pr.y, r: 30 });
-    g.font = (selectedId === "comet" ? "800 28px" : "600 23px") + " Pretendard,sans-serif";
+    hitList.push({ id: "comet", x: pr.x, y: pr.y, r: isP ? 48 : 30 });
+    g.font = (selectedId === "comet" ? (isP ? "800 38px" : "800 28px") : (isP ? "600 31px" : "600 23px")) + " Pretendard,sans-serif";
     g.fillStyle = selectedId === "comet" ? "#5ffbe8" : "rgba(175,240,255,0.88)";
     g.textAlign = "center";
-    g.fillText("혜성", pr.x, pr.y - r - 18);
+    g.fillText("혜성", pr.x, pr.y - r - (isP ? 22 : 18));
     g.textAlign = "left";
     if (selectedId === "comet") { drawHighlightReticle(pr.x, pr.y, r + 10, now); selAnchor = [pr.x, pr.y]; }
    }
@@ -1227,7 +1399,7 @@ const U3D = (() => {
    const ap = U3D.project(getBodyPos("asteroid", simT), cam, W, H, fov);
    if (ap) {
     drawHighlightReticle(ap.x, ap.y, 34, now);
-    g.font = "800 28px Pretendard,sans-serif";
+    g.font = (isP ? "800 36px" : "800 28px") + " Pretendard,sans-serif";
     g.fillStyle = "#ffe100"; g.textAlign = "center";
     g.fillText("소행성대 (화성과 목성 사이)", ap.x, ap.y - 54);
     g.textAlign = "left";
@@ -1244,7 +1416,13 @@ const U3D = (() => {
   mount() {
    cv = document.getElementById("p1-cv");
    g = cv.getContext("2d");
-   W = cv.width; H = cv.height;
+   const syncCanvasSize = () => {
+    if (App.isPortrait()) { cv.width = 1440; cv.height = 1120; }
+    else { cv.width = 3040; cv.height = 1460; }
+    W = cv.width; H = cv.height;
+   };
+   syncCanvasSize();
+   App.onLayoutChange(syncCanvasSize);
    stars = U3D.makeStars(340, 107);
    // 175개 불규칙 소행성 생성 (화성 288 ~ 목성 428 사이)
    let s = 9001;
@@ -1286,23 +1464,45 @@ const U3D = (() => {
     document.getElementById("p1-bubble").classList.add("hidden");
    });
 
-   let drag = null, moved = false;
+   let drag = null, moved = false, pinchDist = null;
+   const activePtrs = new Map();
    cv.addEventListener("pointerdown", e => {
-    drag = { x: e.clientX, y: e.clientY };
-    moved = false;
+    activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePtrs.size === 1) {
+     drag = { x: e.clientX, y: e.clientY };
+     moved = false;
+     pinchDist = null;
+    } else if (activePtrs.size === 2) {
+     const [p1, p2] = [...activePtrs.values()];
+     pinchDist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+     drag = null;
+     moved = true;
+    }
     cv.setPointerCapture(e.pointerId);
    });
    cv.addEventListener("pointermove", e => {
+    if (!activePtrs.has(e.pointerId)) return;
+    activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePtrs.size === 2) {
+     const [p1, p2] = [...activePtrs.values()];
+     const nd = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+     if (pinchDist !== null) {
+      targetDist = Math.max(660, Math.min(1950, targetDist - (nd - pinchDist) * 2.6));
+     }
+     pinchDist = nd;
+     return;
+    }
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.hypot(dx, dy) > 4) moved = true;
-    const sc = App.getScale();
+    const sc = App.isPortrait() ? Math.max(0.35, cv.getBoundingClientRect().width / 720) : App.getScale();
     targetYaw -= (dx / sc) * 0.005;
     targetPitch = Math.max(0.08, Math.min(1.38, targetPitch + (dy / sc) * 0.0045));
     drag = { x: e.clientX, y: e.clientY };
    });
    cv.addEventListener("pointerup", e => {
-    if (!moved) {
+    activePtrs.delete(e.pointerId);
+    if (activePtrs.size === 0 && !moved) {
      const [cx, cy] = App.canvasXY(cv, e.clientX, e.clientY);
      let best = null, bestD = 1e9;
      for (const h of hitList) {
@@ -1311,9 +1511,14 @@ const U3D = (() => {
      }
      if (best) selectBody(best);
     }
-    drag = null;
+    if (activePtrs.size < 2) pinchDist = null;
+    if (activePtrs.size === 0) drag = null;
    });
-   cv.addEventListener("pointercancel", () => { drag = null; });
+   cv.addEventListener("pointercancel", e => {
+    activePtrs.delete(e.pointerId);
+    if (activePtrs.size < 2) pinchDist = null;
+    if (activePtrs.size === 0) drag = null;
+   });
    cv.addEventListener("wheel", e => {
     e.preventDefault();
     targetDist = Math.max(660, Math.min(1950, targetDist + e.deltaY * 0.8));
@@ -1662,12 +1867,16 @@ const U3D = (() => {
   g.shadowBlur = 0;
 
   // 라벨 태그
-  g.font = "800 26px Pretendard,sans-serif";
+  const isP = App.isPortrait();
+  g.font = (isP ? "800 38px" : "800 26px") + " Pretendard,sans-serif";
   const tw = g.measureText(label).width;
-  U3D.rrect(g, rx, ry - 44, tw + 26, 36, 9);
+  const bh = isP ? 50 : 36;
+  const lx = Math.max(16, Math.min(W - tw - 42, rx));
+  const ly = Math.max(12, ry - (isP ? 58 : 44));
+  U3D.rrect(g, lx, ly, tw + 26, bh, 9);
   g.fillStyle = "rgba(8,14,32,0.9)"; g.fill();
   g.lineWidth = 2.5; g.strokeStyle = color; g.stroke();
-  g.fillStyle = color; g.fillText(label, rx + 13, ry - 17);
+  g.fillStyle = color; g.fillText(label, lx + 13, ly + bh - (isP ? 12 : 9));
   g.restore();
  }
 
@@ -1682,6 +1891,12 @@ const U3D = (() => {
   if (info.foot) { foot.style.display = "block"; foot.textContent = info.foot; }
   else foot.style.display = "none";
   bub.classList.remove("hidden");
+
+  if (App.isPortrait()) {
+   bub.style.left = "";
+   bub.style.top = "";
+   return;
+  }
 
   // 사각형 테두리 옆에 겹치지 않도록 배치 (CSS 1010x728 기준)
   const cx = (rx + rw * 0.5) / 2, cy = (ry + rh * 0.5) / 2;
@@ -1773,9 +1988,9 @@ const U3D = (() => {
    g.strokeStyle = "#ffe100"; g.lineWidth = 3;
    g.beginPath(); g.arc(sx, sy, 22, 0, Math.PI * 2); g.stroke();
   }
-  g.font = "700 28px Pretendard,sans-serif";
+  g.font = (App.isPortrait() ? "700 38px" : "700 28px") + " Pretendard,sans-serif";
   g.fillStyle = "#8ce9ff"; g.textAlign = "center";
-  g.fillText("지구 (오로라 · 인공위성)", ex, ey + er + 52);
+  g.fillText("지구 (오로라 · 인공위성)", ex, ey + er + 56);
   g.textAlign = "left";
   g.restore();
  }
@@ -1899,10 +2114,10 @@ const U3D = (() => {
    g.strokeStyle = "rgba(255,70,88,0.85)";
    g.lineWidth = 5;
    g.stroke();
-   g.font = "600 26px Pretendard,sans-serif";
+   g.font = (App.isPortrait() ? "600 38px" : "600 26px") + " Pretendard,sans-serif";
    g.fillStyle = "rgba(210,222,250,0.72)";
    g.textAlign = "center";
-   g.fillText("광구가 가려진 상태 (대기 관측)", sunX, sunY + 10);
+   g.fillText("광구가 가려진 상태 (대기 관측)", sunX, sunY + 12);
    g.textAlign = "left";
    g.restore();
   }
@@ -1940,12 +2155,13 @@ const U3D = (() => {
    const cnt = Math.round(getCycleActivity(cycleYear));
    const label = `${Math.floor(cycleYear)}년 · 흑점 수 약 ${cnt}개 (${cnt > 110 ? "태양 활동 활발" : cnt < 35 ? "태양 활동 적음" : "보통"})`;
    g.save();
-   g.font = "800 28px Pretendard,sans-serif";
+   const isP = App.isPortrait();
+   g.font = (isP ? "800 38px" : "800 28px") + " Pretendard,sans-serif";
    const tw = g.measureText(label).width;
-   U3D.rrect(g, 28, 26, tw + 40, 56, 14);
+   U3D.rrect(g, 28, 26, tw + 40, isP ? 72 : 56, 14);
    g.fillStyle = "rgba(10,18,40,0.88)"; g.fill();
    g.strokeStyle = "#5ffbe8"; g.lineWidth = 2.8; g.stroke();
-   g.fillStyle = "#e8fffc"; g.fillText(label, 48, 64);
+   g.fillStyle = "#e8fffc"; g.fillText(label, 48, isP ? 75 : 64);
    g.restore();
   }
 
@@ -2060,7 +2276,7 @@ const U3D = (() => {
    });
    cv.addEventListener("pointermove", e => {
     if (!drag) return;
-    const sc = App.getScale();
+    const sc = App.isPortrait() ? Math.max(0.35, cv.getBoundingClientRect().width / 680) : App.getScale();
     rotLon += ((e.clientX - drag.x) / sc) * 0.006;
     rotLat = Math.max(-0.6, Math.min(0.6, rotLat + ((e.clientY - drag.y) / sc) * 0.005));
     drag = { x: e.clientX, y: e.clientY };
@@ -2181,8 +2397,9 @@ const U3D = (() => {
     if(Math.abs(angDiffDeg(azDeg,90))<=45)text="동쪽 하늘 · 오른쪽 위로 비스듬히 이동 (↗)";
     else if(Math.abs(angDiffDeg(azDeg,270))<=45)text="서쪽 하늘 · 오른쪽 아래로 비스듬히 이동 (↘)";
     else if(Math.abs(angDiffDeg(azDeg,0))<=45)text="북쪽 하늘 · 북극성 중심으로 반시계 방향 회전 (↺)";
-    g.save();g.font="700 28px Pretendard,'Apple SD Gothic Neo',sans-serif";
-    const tw=g.measureText(text).width,padX=26,bw=tw+padX*2,bh=58,bx=OW-bw-32,by=26,r=14;
+    const isP=App.isPortrait();
+    g.save();g.font=(isP?"700 38px":"700 28px")+" Pretendard,'Apple SD Gothic Neo',sans-serif";
+    const tw=g.measureText(text).width,padX=isP?30:26,bw=tw+padX*2,bh=isP?74:58,bx=OW-bw-32,by=26,r=14;
     U3D.rrect(g,bx,by,bw,bh,r);
     g.fillStyle="rgba(8,18,38,0.84)";g.fill();g.lineWidth=2.5;g.strokeStyle="rgba(59,244,220,0.88)";g.stroke();
     g.fillStyle="#dffef9";g.textAlign="center";g.textBaseline="middle";g.fillText(text,bx+bw/2,by+bh/2+1);g.restore();
@@ -2206,23 +2423,24 @@ const U3D = (() => {
     const pos=STAR.map(s=>horiz(s.ra,s.dec,lstNow));
     g.strokeStyle="rgba(255,211,107,"+0.45*starA+")";g.lineWidth=2;
     for(const[k,pairs]of Object.entries(LINEPAIRS))for(const[a,b]of pairs){const p=pj(pos[a],C),q=pj(pos[b],C);if(p&&q){g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke()}}
+    const isP=App.isPortrait();
     STAR.forEach((s,i)=>{const p=pj(pos[i],C);if(!p)return;const r=Math.max(1.6,6.5-s.mag*1.2);
      g.fillStyle="rgba(240,245,255,"+starA*Math.min(1,1.25-s.mag*0.13)+")";g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();
-     if(s.name){g.font="600 30px sans-serif";g.fillStyle="rgba(255,255,255,"+starA+")";g.fillText(s.name,p[0]+14,p[1]-12)}});
-    g.font="28px sans-serif";g.fillStyle="rgba(255,211,107,"+0.9*starA+")";
+     if(s.name){g.font=(isP?"700 42px":"600 30px")+" sans-serif";g.fillStyle="rgba(255,255,255,"+starA+")";g.fillText(s.name,p[0]+14,p[1]-12)}});
+    g.font=(isP?"600 38px":"28px")+" sans-serif";g.fillStyle="rgba(255,211,107,"+0.9*starA+")";
     for(const[k,i]of Object.entries(LABEL)){const p=pj(pos[i],C);if(p)g.fillText(k,p[0]+14,p[1]+36)}
     const sp=pj(sun,C);if(sp){const gl=g.createRadialGradient(sp[0],sp[1],0,sp[0],sp[1],120);gl.addColorStop(0,"rgba(255,240,190,.9)");gl.addColorStop(1,"rgba(255,220,150,0)");g.fillStyle=gl;g.beginPath();g.arc(sp[0],sp[1],120,0,7);g.fill();
-     g.fillStyle="#fff6d8";g.beginPath();g.arc(sp[0],sp[1],26,0,7);g.fill();g.fillStyle=day>0.3?"#3a4a6a":"#ffe7a8";g.font="600 30px sans-serif";g.fillText("태양",sp[0]+38,sp[1]+10)}
+     g.fillStyle="#fff6d8";g.beginPath();g.arc(sp[0],sp[1],26,0,7);g.fill();g.fillStyle=day>0.3?"#3a4a6a":"#ffe7a8";g.font=(isP?"700 42px":"600 30px")+" sans-serif";g.fillText("태양",sp[0]+38,sp[1]+10)}
     drawMotionOverlay(g,C);
     g.beginPath();let first=true;
     for(let x=-40;x<=OW+40;x+=8){const dx=(x-OW/2)/FOC,dir=[C.f[0]+C.r[0]*dx,C.f[1]+C.r[1]*dx,0];const az=Math.atan2(dir[0],dir[1]);
      const h=ridge(az),v=[Math.sin(az)*Math.cos(h),Math.cos(az)*Math.cos(h),Math.sin(h)],p=pj(v,C);if(!p)continue;first?(g.moveTo(p[0],p[1]),first=false):g.lineTo(p[0],p[1])}
     g.lineTo(OW+40,OH);g.lineTo(-40,OH);g.closePath();g.fillStyle=rgb(mix([10,14,20],[46,70,52],day));g.fill();
-    g.font="700 44px sans-serif";g.textAlign="center";
-    for(const[t,az]of[["북",0],["동",90],["남",180],["서",270]]){const a=az*D2R,p=pj([Math.sin(a),Math.cos(a),0],C);if(p){g.fillStyle="#ffd36b";g.fillText(t,p[0],p[1]+90);g.fillRect(p[0]-2,p[1]+8,4,26)}}
+    g.font=(isP?"700 56px":"700 44px")+" sans-serif";g.textAlign="center";
+    for(const[t,az]of[["북",0],["동",90],["남",180],["서",270]]){const a=az*D2R,p=pj([Math.sin(a),Math.cos(a),0],C);if(p){g.fillStyle="#ffd36b";g.fillText(t,p[0],p[1]+(isP?102:90));g.fillRect(p[0]-2,p[1]+8,4,26)}}
     for(let az=45;az<360;az+=90){const a=az*D2R,p=pj([Math.sin(a),Math.cos(a),0],C);if(p){g.fillStyle="rgba(255,211,107,.5)";g.fillRect(p[0]-2,p[1]+12,4,16)}}
     g.textAlign="left";
-    if(maskSun&&sunAlt>-6){g.font="28px sans-serif";g.fillStyle="#ffd36b";g.fillText("햇빛을 가린 화면이에요. 실제 낮에는 햇빛 때문에 별이 보이지 않아요.",36,56)}
+    if(maskSun&&sunAlt>-6){g.font=(isP?"600 36px":"28px")+" sans-serif";g.fillStyle="#ffd36b";g.fillText("햇빛을 가린 화면이에요. 실제 낮에는 햇빛 때문에 별이 보이지 않아요.",36,isP?64:56)}
     drawMotionBadge(g);
    }
 
@@ -2371,7 +2589,7 @@ const U3D = (() => {
    window.addEventListener("keyup",e=>{if(e.key==="ArrowLeft")keys.delete("L");if(e.key==="ArrowRight")keys.delete("R");upd()});
    for(const[id,k]of[["p3-left","L"],["p3-right","R"]]){const b=document.getElementById(id);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(k);upd()};b.onpointerup=b.onpointercancel=()=>{keys.delete(k);upd()}}
    let drag=null;oc.onpointerdown=e=>{targetAz=null;drag=e.clientX;oc.setPointerCapture(e.pointerId)};
-   oc.onpointermove=e=>{if(drag===null)return;const sc=App.getScale();viewAz-=(e.clientX-drag)/sc*(HF/1000);drag=e.clientX};
+   oc.onpointermove=e=>{if(drag===null)return;const rW=oc.getBoundingClientRect().width||(1000*App.getScale());viewAz-=(e.clientX-drag)*(HF/rW);drag=e.clientX};
    oc.onpointerup=oc.onpointercancel=()=>{drag=null};
    dirBtns.forEach(b=>b.onclick=()=>{targetAz=(+b.dataset.az)*D2R});
    const play=document.getElementById("p3-play");play.onclick=()=>{playing=!playing;play.textContent=playing?"일시 정지":"재생";play.setAttribute("aria-pressed",String(!playing))};
@@ -2542,9 +2760,10 @@ const U3D = (() => {
    }
 
    // 별자리 한글 이름
+   const isP = App.isPortrait();
    const lbl = U3D.project([Math.cos(aMid) * RB, -bandH * 0.68, -Math.sin(aMid) * RB], cam, W, H, fov);
    if (lbl) {
-    g.font = ((isNight || isSun) ? "800 30px" : "600 23px") + " Pretendard,sans-serif";
+    g.font = ((isNight || isSun) ? (isP ? "800 42px" : "800 30px") : (isP ? "600 32px" : "600 23px")) + " Pretendard,sans-serif";
     g.textAlign = "center";
     g.fillStyle = isNight ? "#6bf8e6" : (isSun ? "#ffd36b" : "rgba(210,222,250,0.88)");
     g.fillText(zItem.name, lbl.x, lbl.y);
@@ -2640,16 +2859,17 @@ const U3D = (() => {
    g.lineTo(pb.x + Math.cos(an - 2.4) * 20, pb.y + Math.sin(an - 2.4) * 20);
    g.closePath(); g.fill();
   }
+  const isP = App.isPortrait();
   const arrowLbl = U3D.project([Math.cos(135 * Math.PI / 180) * (RO + 48), 16, -Math.sin(135 * Math.PI / 180) * (RO + 48)], cam, W, H, fov);
   if (arrowLbl) {
-   g.font = "700 24px Pretendard,sans-serif";
+   g.font = (isP ? "700 34px" : "700 24px") + " Pretendard,sans-serif";
    g.fillStyle = "#ff9b82"; g.textAlign = "center";
    g.fillText("공전(서 → 동)", arrowLbl.x, arrowLbl.y);
    g.textAlign = "left";
   }
 
   // 계절 라벨 (봄·여름·가을·겨울)
-  g.font = "700 26px Pretendard,sans-serif"; g.textAlign = "center";
+  g.font = (isP ? "700 36px" : "700 26px") + " Pretendard,sans-serif"; g.textAlign = "center";
   for (const [lbl, deg] of [["봄(3월)", 90], ["여름(6월)", 180], ["가을(9월)", 270], ["겨울(12월)", 0]]) {
    const a = deg * Math.PI / 180;
    const p = U3D.project([Math.cos(a) * (RO - 52), 0, -Math.sin(a) * (RO - 52)], cam, W, H, fov);
@@ -2678,8 +2898,8 @@ const U3D = (() => {
    const sg = g.createRadialGradient(sunPr.x - sr * 0.2, sunPr.y - sr * 0.2, sr * 0.1, sunPr.x, sunPr.y, sr);
    sg.addColorStop(0, "#fffce2"); sg.addColorStop(0.6, "#ffbc38"); sg.addColorStop(1, "#e85d10");
    g.fillStyle = sg; g.beginPath(); g.arc(sunPr.x, sunPr.y, sr, 0, Math.PI * 2); g.fill();
-   g.font = "800 28px Pretendard,sans-serif"; g.fillStyle = "#ffe596"; g.textAlign = "center";
-   g.fillText("태양", sunPr.x, sunPr.y + sr + 32); g.textAlign = "left";
+   g.font = (isP ? "800 38px" : "800 28px") + " Pretendard,sans-serif"; g.fillStyle = "#ffe596"; g.textAlign = "center";
+   g.fillText("태양", sunPr.x, sunPr.y + sr + (isP ? 40 : 32)); g.textAlign = "left";
   };
 
   const drawEarthObj = () => {
@@ -2691,8 +2911,8 @@ const U3D = (() => {
    g.beginPath(); g.arc(ePr.x, ePr.y, (er + 12) * pulse, 0, Math.PI * 2); g.stroke();
    const ldx = sunPr.x - ePr.x, ldy = sunPr.y - ePr.y, len = Math.hypot(ldx, ldy) || 1;
    U3D.drawLitPlanet(g, ePr.x, ePr.y, er, { hi: "#74c7ff", mid: "#2876d1", dark: "#0a1d48", continents: true }, [ldx / len, ldy / len]);
-   g.font = "800 28px Pretendard,sans-serif"; g.fillStyle = "#ffffff"; g.textAlign = "center";
-   g.fillText("지구 (드래그)", ePr.x, ePr.y - er - 18); g.textAlign = "left";
+   g.font = (isP ? "800 38px" : "800 28px") + " Pretendard,sans-serif"; g.fillStyle = "#ffffff"; g.textAlign = "center";
+   g.fillText("지구 (드래그)", ePr.x, ePr.y - er - (isP ? 22 : 18)); g.textAlign = "left";
   };
 
   if (ePr && sunPr && ePr.z > sunPr.z) { drawEarthObj(); drawSunObj(); }
@@ -2703,15 +2923,15 @@ const U3D = (() => {
 
   // 5) 범례
   g.save();
-  U3D.rrect(g, 24, 22, 490, 96, 14);
+  U3D.rrect(g, 24, 22, isP ? 640 : 490, isP ? 124 : 96, 14);
   g.fillStyle = "rgba(8,14,32,0.82)"; g.fill();
   g.strokeStyle = "rgba(80,110,185,0.5)"; g.lineWidth = 2; g.stroke();
-  g.fillStyle = "#5ffbe8"; g.fillRect(46, 48, 42, 7);
-  g.font = "700 24px Pretendard,sans-serif"; g.fillStyle = "#e6f2ff";
-  g.fillText("밤하늘에 보이는 별자리 방향", 104, 59);
+  g.fillStyle = "#5ffbe8"; g.fillRect(46, isP ? 54 : 48, 42, 7);
+  g.font = (isP ? "700 34px" : "700 24px") + " Pretendard,sans-serif"; g.fillStyle = "#e6f2ff";
+  g.fillText("밤하늘에 보이는 별자리 방향", 104, isP ? 69 : 59);
   g.strokeStyle = "#ffd36b"; g.lineWidth = 6; g.setLineDash([10, 6]);
-  g.beginPath(); g.moveTo(46, 92); g.lineTo(88, 92); g.stroke(); g.setLineDash([]);
-  g.fillStyle = "#ffebb0"; g.fillText("태양이 지나는 별자리 방향", 104, 99);
+  g.beginPath(); g.moveTo(46, isP ? 112 : 92); g.lineTo(88, isP ? 112 : 92); g.stroke(); g.setLineDash([]);
+  g.fillStyle = "#ffebb0"; g.fillText("태양이 지나는 별자리 방향", 104, isP ? 123 : 99);
   g.restore();
 
   raf = requestAnimationFrame(render);
@@ -2777,7 +2997,7 @@ const U3D = (() => {
      const hit = rayToOrbitPlane(cx, cy, cam, 1480);
      if (hit) earthAngle = normRad(Math.atan2(-hit[2], hit[0]));
     } else if (mode === "tilt") {
-     const sc = App.getScale();
+     const sc = App.isPortrait() ? Math.max(0.35, cv.getBoundingClientRect().height / 520) : App.getScale();
      pitch = Math.max(0.20, Math.min(1.18, pitch + ((e.clientY - lastY) / sc) * 0.005));
      lastY = e.clientY;
     }
@@ -2926,8 +3146,9 @@ const U3D = (() => {
   sDisc.addColorStop(0, "#fffce2"); sDisc.addColorStop(0.65, "#ffbd38"); sDisc.addColorStop(1, "#e86214");
   g.fillStyle = sDisc;
   g.beginPath(); g.arc(sunCX, sunCY, sunR, 0, Math.PI * 2); g.fill();
-  g.font = "800 34px Pretendard,sans-serif"; g.fillStyle = "#4d2300"; g.textAlign = "center";
-  g.fillText("태양", W - 102, H * 0.5 + 12); g.textAlign = "left";
+  const isP = App.isPortrait();
+  g.font = (isP ? "800 46px" : "800 34px") + " Pretendard,sans-serif"; g.fillStyle = "#4d2300"; g.textAlign = "center";
+  g.fillText("태양", W - 102, H * 0.5 + 14); g.textAlign = "left";
 
   // 오른쪽 → 왼쪽으로 평행하게 쏟아지는 햇빛 광선 & 화살표 (그림 7-8)
   g.save();
@@ -2952,8 +3173,8 @@ const U3D = (() => {
    g.moveTo(ax1 - 24, by); g.lineTo(ax1 + 8, by - 16); g.lineTo(ax1 + 8, by + 16);
    g.closePath(); g.fill();
   }
-  g.font = "800 30px Pretendard,sans-serif"; g.fillStyle = "#ffe074";
-  g.fillText("햇빛", W - 332, 128);
+  g.font = (isP ? "800 42px" : "800 30px") + " Pretendard,sans-serif"; g.fillStyle = "#ffe074";
+  g.fillText("햇빛", W - 342, 128);
   g.restore();
 
   // 2) 3D 카메라로 지구와 달의 원형 공전 궤도 렌더링
@@ -2981,9 +3202,9 @@ const U3D = (() => {
     g.beginPath(); g.arc(mp.x, mp.y, 9, 0, Math.PI * 2); g.fill();
    }
    if (lp) {
-    g.font = "700 26px Pretendard,sans-serif";
+    g.font = (isP ? "700 38px" : "700 26px") + " Pretendard,sans-serif";
     g.fillStyle = "rgba(220,232,255,0.88)"; g.textAlign = "center";
-    g.fillText(lbl, lp.x, lp.y + 8); g.textAlign = "left";
+    g.fillText(lbl, lp.x, lp.y + 10); g.textAlign = "left";
    }
   }
 
@@ -3025,8 +3246,8 @@ const U3D = (() => {
    if (!ePr) return;
    const er = 68 * ePr.sc;
    U3D.drawLitPlanet(g, ePr.x, ePr.y, er, { hi: "#74c7ff", mid: "#2876d1", dark: "#08173c", continents: true }, [1, 0]);
-   g.font = "800 30px Pretendard,sans-serif"; g.fillStyle = "#ffffff"; g.textAlign = "center";
-   g.fillText("지구", ePr.x, ePr.y + er + 36); g.textAlign = "left";
+   g.font = (isP ? "800 42px" : "800 30px") + " Pretendard,sans-serif"; g.fillStyle = "#ffffff"; g.textAlign = "center";
+   g.fillText("지구", ePr.x, ePr.y + er + (isP ? 46 : 36)); g.textAlign = "left";
   };
 
   const drawMoon = () => {
@@ -3048,8 +3269,8 @@ const U3D = (() => {
    g.restore();
    g.strokeStyle = "rgba(210,220,245,0.45)"; g.lineWidth = 2;
    g.beginPath(); g.arc(mPr.x, mPr.y, mr, 0, Math.PI * 2); g.stroke();
-   g.font = "800 28px Pretendard,sans-serif"; g.fillStyle = "#ffe100"; g.textAlign = "center";
-   g.fillText("달 (드래그)", mPr.x, mPr.y - mr - 20); g.textAlign = "left";
+   g.font = (isP ? "800 40px" : "800 28px") + " Pretendard,sans-serif"; g.fillStyle = "#ffe100"; g.textAlign = "center";
+   g.fillText("달 (드래그)", mPr.x, mPr.y - mr - (isP ? 24 : 20)); g.textAlign = "left";
   };
 
   if (mPr && ePr && mPr.z > ePr.z) { drawMoon(); drawEarth(); }
@@ -3246,8 +3467,9 @@ const U3D = (() => {
   const sDisc = g.createRadialGradient(sunCX - 160, sunCY, 30, sunCX, sunCY, sunR);
   sDisc.addColorStop(0, "#fffce2"); sDisc.addColorStop(0.65, "#ffbd38"); sDisc.addColorStop(1, "#e86214");
   g.fillStyle = sDisc; g.beginPath(); g.arc(sunCX, sunCY, sunR, 0, Math.PI * 2); g.fill();
-  g.font = "800 34px Pretendard,sans-serif"; g.fillStyle = "#4d2300"; g.textAlign = "center";
-  g.fillText("태양", W - 110, H * 0.5 + 12); g.textAlign = "left";
+  const isP = App.isPortrait();
+  g.font = (isP ? "800 46px" : "800 34px") + " Pretendard,sans-serif"; g.fillStyle = "#4d2300"; g.textAlign = "center";
+  g.fillText("태양", W - 110, H * 0.5 + 14); g.textAlign = "left";
 
   // 2) 3D 카메라 및 지구·달 위치 (월식: 달이 왼쪽 망 위치 / 일식: 달이 오른쪽 삭 위치)
   const cam = U3D.makeCam(0, pitch, 1200, -40, 0, 0);
@@ -3305,8 +3527,8 @@ const U3D = (() => {
     ePr.x - 620, ePr.y, er * 0.42,
     "rgba(4,7,18,0.82)", "rgba(35,45,78,0.34)", 95
    );
-   g.font = "700 24px Pretendard,sans-serif"; g.fillStyle = "rgba(180,196,238,0.8)";
-   g.fillText("지구의 그림자", ePr.x - 420, ePr.y + er + 52);
+   g.font = (isP ? "700 34px" : "700 24px") + " Pretendard,sans-serif"; g.fillStyle = "rgba(180,196,238,0.85)";
+   g.fillText("지구의 그림자", ePr.x - 420, ePr.y + er + 56);
   } else if (modeBlend >= 0.5 && mPr && ePr) {
    // 일식: 달 뒤쪽(왼쪽) 지구 표면으로 뻗는 달 그림자 원뿔
    const targetX = ePr.x + er * 0.72;
@@ -3315,8 +3537,8 @@ const U3D = (() => {
     targetX, mPr.y, 8,
     "rgba(4,7,18,0.88)", "rgba(35,45,78,0.38)", 62
    );
-   g.font = "700 24px Pretendard,sans-serif"; g.fillStyle = "rgba(180,196,238,0.8)";
-   g.fillText("달의 그림자", (mPr.x + targetX) * 0.5 - 64, mPr.y + mr + 56);
+   g.font = (isP ? "700 34px" : "700 24px") + " Pretendard,sans-serif"; g.fillStyle = "rgba(180,196,238,0.85)";
+   g.fillText("달의 그림자", (mPr.x + targetX) * 0.5 - 78, mPr.y + mr + 60);
   }
 
   // 지구 그리기
@@ -3333,8 +3555,8 @@ const U3D = (() => {
     sp.addColorStop(1, "rgba(12,16,32,0)");
     g.fillStyle = sp; g.beginPath(); g.arc(sx, sy, 34, 0, Math.PI * 2); g.fill();
    }
-   g.font = "800 32px Pretendard,sans-serif"; g.fillStyle = "#ffffff"; g.textAlign = "center";
-   g.fillText("지구", ePr.x, ePr.y + er + 44); g.textAlign = "left";
+   g.font = (isP ? "800 44px" : "800 32px") + " Pretendard,sans-serif"; g.fillStyle = "#ffffff"; g.textAlign = "center";
+   g.fillText("지구", ePr.x, ePr.y + er + (isP ? 54 : 44)); g.textAlign = "left";
   };
 
   // 달 그리기
@@ -3345,8 +3567,8 @@ const U3D = (() => {
     ? { hi: "#b8563c", mid: "#6e291d", dark: "#1f0b09" }
     : { hi: "#f5f4ec", mid: "#b8b6ad", dark: "#171a26" };
    U3D.drawLitPlanet(g, mPr.x, mPr.y, mr, style, [1, 0]);
-   g.font = "800 30px Pretendard,sans-serif"; g.fillStyle = "#ffe100"; g.textAlign = "center";
-   g.fillText(mode === "lunar" ? "달 (망)" : "달 (삭)", mPr.x, mPr.y - mr - 22); g.textAlign = "left";
+   g.font = (isP ? "800 42px" : "800 30px") + " Pretendard,sans-serif"; g.fillStyle = "#ffe100"; g.textAlign = "center";
+   g.fillText(mode === "lunar" ? "달 (망)" : "달 (삭)", mPr.x, mPr.y - mr - (isP ? 28 : 22)); g.textAlign = "left";
   };
 
   if (mPr && ePr && mPr.z > ePr.z) { drawMoon(); drawEarth(); }
@@ -3355,12 +3577,12 @@ const U3D = (() => {
   // 상단 현재 식 현상 배지
   const bTxt = mode === "lunar" ? "월식 · 태양 — 지구 — 달" : "일식 · 태양 — 달 — 지구";
   g.save();
-  g.font = "800 30px Pretendard,sans-serif";
+  g.font = (isP ? "800 42px" : "800 30px") + " Pretendard,sans-serif";
   const tw = g.measureText(bTxt).width;
-  U3D.rrect(g, 28, 24, tw + 44, 58, 14);
+  U3D.rrect(g, 28, 24, tw + 44, isP ? 74 : 58, 14);
   g.fillStyle = "rgba(10,18,40,0.88)"; g.fill();
   g.strokeStyle = mode === "lunar" ? "#ff7aa2" : "#ffd36b"; g.lineWidth = 3; g.stroke();
-  g.fillStyle = mode === "lunar" ? "#ffd6e2" : "#fff1c2"; g.fillText(bTxt, 50, 63);
+  g.fillStyle = mode === "lunar" ? "#ffd6e2" : "#fff1c2"; g.fillText(bTxt, 50, isP ? 76 : 63);
   g.restore();
 
   drawEarthView();
@@ -3401,7 +3623,7 @@ const U3D = (() => {
    cv.addEventListener("pointerdown", e => { dragY = e.clientY; cv.setPointerCapture(e.pointerId); });
    cv.addEventListener("pointermove", e => {
     if (dragY === null) return;
-    const sc = App.getScale();
+    const sc = App.isPortrait() ? Math.max(0.35, cv.getBoundingClientRect().height / 520) : App.getScale();
     pitch = Math.max(0.06, Math.min(1.1, pitch + ((e.clientY - dragY) / sc) * 0.005));
     dragY = e.clientY;
    });

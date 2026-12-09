@@ -73,6 +73,44 @@ button:hover,a:hover{box-shadow:0 5px 18px #4569ad23}.controls button[aria-press
 #s7 .formula-trigger strong{color:#a22540;background:#ffe4ea;border-radius:.18em;padding:0 .12em}
 .pressure-examples{width:min(100%,119dvh,1140px);justify-self:center;display:grid;grid-template-columns:minmax(0,1.831fr) minmax(0,.906fr);gap:clamp(8px,1.6vw,22px);align-items:center}
 .pressure-examples img{display:block;width:100%;height:auto;max-height:43dvh;border-radius:clamp(6px,1vw,14px);box-shadow:0 10px 26px #233f6c22}
+@media screen and (orientation:portrait), screen and (max-width:780px){
+ :root{--main:clamp(21px,5.4vw,32px);--sub:clamp(16px,4.1vw,23px)}
+ .slide{padding:68px 14px calc(86px + env(safe-area-inset-bottom));align-content:start;gap:14px;overflow-x:clip}
+ .slide:before{inset:6px;border-radius:18px}
+ .toolbar{top:8px;left:10px;right:10px;gap:5px;flex-wrap:wrap;font-size:12px}
+ .toolbar button{padding:6px 9px;font-size:12px;border-radius:10px}
+ .toolbar .help{position:fixed;top:48px;left:10px;right:10px;max-width:none;font-size:11px}
+ .nav{left:50%;right:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));translate:none;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:18px;font-size:12px;max-width:calc(100vw - 16px)}
+ .nav button{font-size:18px;padding:5px 10px}
+ .nav .small{font-size:11px;padding:6px 8px}
+ .progress{width:5px;height:24px;flex:none}
+ #status{bottom:64px;left:14px;right:14px;max-width:none;text-align:center}
+ .eyebrow{flex-wrap:wrap;gap:6px 12px;margin-bottom:8px}
+ .eyebrow span{display:inline;font-size:11px}
+ .cols,.experiment-cols,.charles,.state-comparison,.balloon-pair,.formula-body,.pressure-examples{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hero h1{font-size:clamp(30px,8.6vw,48px)}
+ .hero .sub{font-size:clamp(19px,5vw,28px);margin-top:12px}
+ .hero img{height:clamp(190px,34dvh,320px)}
+ .card{padding:16px;border-radius:18px}
+ .goal,.center-reveal{min-height:20dvh;font-size:clamp(20px,5.2vw,30px);padding:18px}
+ .blank{max-width:100%}
+ .blank .answer{white-space:normal}
+ .formula-board{min-height:135px;padding:10px}
+ .fraction{min-height:110px}
+ #s7 .formula-trigger{font-size:clamp(20px,5.4vw,32px);padding:12px}
+ .pressure-examples img{max-height:36dvh}
+ .syringe-frame canvas{max-height:clamp(200px,36dvh,320px)}
+ .side-copy{font-size:clamp(16px,4.2vw,23px)}
+ .lesson-photo img,.lesson-media video,#s8 .lesson-media video,#s12 .lesson-photo img{height:auto;max-height:40dvh}
+ .lesson-timer{gap:6px}
+ .lesson-timer output{width:100%;margin:0;font-size:clamp(26px,7vw,36px)}
+ .lesson-timer button{font-size:13px;padding:7px 10px}
+ .worksheet-tools{gap:6px;padding:8px;font-size:12px;flex-wrap:wrap}
+ .worksheet-tools button{padding:6px 9px}
+ .worksheet-view{height:clamp(250px,46dvh,440px)}
+ dialog{padding:16px;border-radius:18px}
+ .modal-copy{font-size:clamp(17px,4.4vw,24px)}
+}
 </style></head><body class="">
 <div class="toolbar"><button id="screen-awake" type="button">화면 유지</button><button id="edit" type="button" aria-pressed="false">편집 OFF</button><button id="save" type="button">HTML 저장</button><span class="help">드래그: 이동 · 방향키: 1px / Shift: 10px · Ctrl+더블클릭: 글 수정 · Esc: 종료</span></div>
 <nav class="nav" aria-label="슬라이드 이동"><button id="prev" aria-label="이전 슬라이드">↑</button><output id="counter" aria-live="polite">1 / 13</output><div class="progress" aria-hidden="true"><i style="height: 100%;"></i></div><button id="next" aria-label="다음 슬라이드">↓</button><button id="fullscreen" class="small">전체 화면</button></nav><div id="status" role="status"></div>
