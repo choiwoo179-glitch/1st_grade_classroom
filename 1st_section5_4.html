@@ -23,6 +23,57 @@
 @media(max-height:780px) and (min-width:701px){.slide{padding-top:78px;padding-bottom:30px;gap:18px}.two-pictures .photo-button{height:30vh}.caption{min-height:65px;padding:10px}.photo-frame>img{height:38vh}.water-cols>.photo-frame>img{height:43vh}#water-scene{height:31vh;min-height:210px}.lesson-summary{gap:16px}.summary-slide .lesson-summary{font-size:clamp(21px,1.9vw,32px)}.worksheet-slide #worksheet-view{height:49vh}}
 
 @media(min-width:701px){.rough-panel[data-stage="0"] .diagram-button{max-width:114vh;margin-inline:auto}}
+@media screen and (orientation:portrait), screen and (max-width:760px){
+ :root{--main:clamp(21px,5.4vw,32px);--sub:clamp(16px,4.1vw,23px)}
+ .slide{padding:68px 14px calc(86px + env(safe-area-inset-bottom));align-content:start;gap:15px;overflow-x:clip}
+ .slide:before{inset:6px;border-radius:18px}
+ .toolbar{top:8px;left:10px;right:10px;gap:5px;flex-wrap:wrap;font-size:12px}
+ .toolbar button{padding:6px 9px;font-size:12px;border-radius:10px}
+ .toolbar .help{position:fixed;top:48px;left:10px;right:10px;max-width:none;font-size:11px}
+ .nav{left:50%;right:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));translate:none;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:18px;font-size:12px;max-width:calc(100vw - 16px)}
+ .nav button{font-size:18px;padding:5px 10px}
+ .nav .small{font-size:11px;padding:6px 8px}
+ .progress{width:5px;height:24px;flex:none}
+ #status{bottom:64px;left:14px;right:14px;max-width:none;text-align:center}
+ .eyebrow{flex-wrap:wrap;gap:6px 12px;margin-bottom:8px}
+ .eyebrow span{display:inline;font-size:11px}
+ .cols,.lab-grid,.two-pictures,.water-cols,.direction-images,.extension-images,.daily-life-images,.next-lesson-slide .cols,#problem-dialog .modal-body{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hero h1,.next-lesson-slide h1{font-size:clamp(30px,8.6vw,48px)}
+ .hero .sub,.next-lesson-slide .next-message{font-size:clamp(19px,5vw,28px);margin-top:12px}
+ .hero img,.next-lesson-slide img{height:clamp(190px,34dvh,320px)}
+ .card{padding:16px;border-radius:18px}
+ .goal{font-size:clamp(20px,5.2vw,30px);padding:18px;min-height:22dvh}
+ .slide .blank .answer,.slide h2 .blank .answer,.blank .answer{white-space:normal}
+ .blank{max-width:100%}
+ .two-pictures .photo-button,.roughness-slide .two-pictures .photo-button{height:clamp(170px,28dvh,260px);padding:6px}
+ .roughness-slide #rough-stages{min-height:0}
+ .diagram-button{padding:4px;border-radius:14px;max-width:100%}
+ .caption{margin-top:8px;padding:12px 10px;font-size:clamp(15px,4vw,20px);min-height:60px}
+ .large-photo{height:clamp(190px,34dvh,300px)}
+ .photo-frame>img,.water-cols>.photo-frame>img{height:clamp(180px,30dvh,280px)}
+ .answer-box{min-height:18dvh;font-size:clamp(19px,5vw,28px)}
+ .water-model{padding:12px}
+ #water-scene{height:clamp(200px,32dvh,290px);min-height:190px}
+ .water-question,.investigate{font-size:clamp(16px,4.2vw,22px);min-height:0}
+ .image-reveal{height:clamp(190px,32dvh,290px);padding:10px}
+ .direction-images>.photo-button img{max-height:28dvh}
+ .direction-slide h2{font-size:clamp(20px,5.2vw,28px)}
+ .quiz-picture{width:100%;height:clamp(180px,32dvh,280px)}
+ .summary-slide .lesson-summary,.lesson-summary{font-size:clamp(16px,4.2vw,22px);gap:14px;padding:16px}
+ .lesson-timer{gap:6px}
+ .lesson-timer output{width:100%;margin:0;font-size:clamp(26px,7vw,38px)}
+ .lesson-timer button{font-size:13px;padding:7px 10px}
+ .worksheet-tools{gap:6px;padding:8px;font-size:12px}
+ .worksheet-tools button{padding:6px 9px}
+ .worksheet-tools button:first-child{width:100%;margin:0}
+ #worksheet-view{height:clamp(250px,46dvh,440px)}
+ .controls{gap:6px;font-size:clamp(13px,3.4vw,17px)}
+ .controls button{padding:7px 10px}
+ dialog{padding:16px;border-radius:18px}
+ #problem-dialog .modal-body{font-size:clamp(17px,4.4vw,24px)}
+ #problem-dialog img{height:clamp(170px,28dvh,260px)}
+ .shot,#shot-dialog.with-summary .shot{height:clamp(220px,42dvh,380px)}
+}
 </style></head><body class="">
 <div class="toolbar"><button id="screen-awake" type="button" data-state="active" title="수업자료가 보이는 동안 화면이 꺼지지 않도록 유지합니다.">화면 유지 중</button><button id="edit" aria-pressed="false">편집 OFF</button><button id="save">HTML 저장</button><span class="help">드래그: 이동 · 방향키: 1px / Shift: 10px · Ctrl+더블클릭: 글 수정 · Esc: 종료</span></div>
 <nav class="nav" aria-label="슬라이드 이동"><button id="prev" aria-label="이전 슬라이드">↑</button><output id="counter" aria-live="polite">11 / 14</output><div class="progress"><i style="height: 78.5714%;"></i></div><button id="next" aria-label="다음 슬라이드">↓</button><button id="fullscreen" class="small">전체 화면</button></nav><div id="status" role="status"></div>

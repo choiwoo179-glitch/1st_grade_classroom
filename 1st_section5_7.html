@@ -28,6 +28,42 @@ dialog{width:min(760px,calc(100vw - 26px));max-height:calc(100dvh - 26px);overfl
 }
 @media(max-height:490px) and (orientation:landscape){.hero img{height:52dvh}.slide{align-content:start;padding:14px 18px}.arena{height:230px}.slide.compact{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media screen and (orientation:portrait), screen and (max-width:760px){
+ #workspace{inset:54px 8px calc(58px + env(safe-area-inset-bottom)) 8px;border-radius:18px}
+ .toolbar{top:8px;left:8px;right:8px;gap:4px}
+ .toolbar button{padding:6px 8px;font-size:11.5px;border-radius:10px}
+ .edit-help{display:none}
+ .nav{top:auto;right:auto;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:5px 9px;width:max-content;max-width:calc(100vw - 14px)}
+ .nav button{padding:6px 9px;font-size:14px}
+ .nav .small{font-size:11px;padding:6px 7px}
+ .progress{height:5px;width:34px}
+ .progress i{height:100%;width:var(--progress)}
+ .slide{padding:16px 12px;align-content:start;gap:14px}
+ .slide.compact{padding:14px 12px}
+ .slide h2,.slide.compact h2{font-size:clamp(21px,5.4vw,32px)}
+ .eyebrow{gap:8px;margin-bottom:6px;flex-wrap:wrap}
+ .eyebrow span{font-size:11px}
+ .hero{grid-template-columns:minmax(0,1fr);align-content:center;gap:14px}
+ .hero .eyebrow{margin-bottom:10px}
+ .hero img{height:clamp(170px,36dvh,350px)}
+ .hero h1{font-size:clamp(32px,8.6vw,52px)}
+ .definition{padding:16px;gap:14px;font-size:clamp(16px,4.2vw,22px)}
+ .definition p+p{padding-top:14px}
+ .blank{white-space:normal;max-width:100%;min-width:2.4em}
+ .step{padding:12px;gap:10px;font-size:clamp(16px,4.2vw,22px)}
+ .speech{white-space:normal;max-width:min(280px,calc(100vw - 44px));width:max-content;text-align:center;font-size:13px;padding:7px 12px}
+ .motion-open{padding-bottom:66px}
+ .arena{height:clamp(210px,38dvh,380px)}
+ .sim-tools{gap:5px}
+ .sim-tools button,.timer button{padding:7px 9px;font-size:12.5px}
+ .sim-tools p{flex-basis:100%;min-width:0}
+ .worksheet-tools{gap:5px;padding:6px}
+ .worksheet-tools button{padding:6px 8px;font-size:12px}
+ .sheet-view{height:clamp(240px,calc(100dvh - 295px),540px)}
+ .sheet-help{font-size:11px}
+ .status{bottom:62px}
+ .schedule{padding:6px}
+}
 </style>
 </head>
 <body>

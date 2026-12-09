@@ -63,6 +63,56 @@
 #volume-dialog .modal-list{font-size:clamp(22px,2.65vw,42px);font-weight:650;line-height:1.4;padding-left:1.4em;word-break:keep-all;overflow-wrap:anywhere}
 #volume-dialog .modal-list li+li{margin-top:.6em}
 #volume-dialog .modal-list span{display:block;text-wrap:pretty}
+@media screen and (orientation:portrait), screen and (max-width:780px){
+ :root{--main:clamp(21px,5.4vw,32px);--sub:clamp(16px,4.1vw,23px)}
+ .slide{padding:68px 14px calc(86px + env(safe-area-inset-bottom));align-content:start;gap:14px;overflow-x:clip}
+ .slide:before{inset:6px;border-radius:18px}
+ .toolbar{top:8px;left:10px;right:10px;gap:5px;flex-wrap:wrap;font-size:12px}
+ .toolbar button{padding:6px 9px;font-size:12px;border-radius:10px}
+ .toolbar .help{position:fixed;top:48px;left:10px;right:10px;max-width:none;font-size:11px}
+ .nav{left:50%;right:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));translate:none;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px;border-radius:18px;font-size:12px;max-width:calc(100vw - 16px)}
+ .nav button{font-size:18px;padding:5px 10px}
+ .nav .small{font-size:11px;padding:6px 8px}
+ .progress{width:5px;height:24px;flex:none}
+ #status{bottom:64px;left:14px;right:14px;max-width:none;text-align:center}
+ .eyebrow{flex-wrap:wrap;gap:6px 12px;margin-bottom:8px}
+ .eyebrow span{display:inline;font-size:11px}
+ .cols,.observation,.review-grid,.compare-grid,.sensor-grid,.life-grid,.body-force-grid,#s8 .direction-callout,.two-pictures,.force-tiles{grid-template-columns:minmax(0,1fr);gap:14px}
+ .hero h1{font-size:clamp(30px,8.6vw,48px)}
+ .hero .sub{font-size:clamp(19px,5vw,28px);margin-top:12px}
+ .hero img{height:clamp(190px,34dvh,320px)}
+ .card,.conclusion,.medium-card{padding:15px;border-radius:18px}
+ .slide .blank .answer,.blank .answer{white-space:normal}
+ .blank{max-width:100%}
+ .goal-row{grid-template-columns:30px minmax(0,1fr);gap:8px}
+ .number{width:28px;height:28px;font-size:13px}
+ .goals-card{padding:14px}
+ .observation .art-card>svg,.reference img,.review-figure svg,.life-grid .art-card>svg,.compare-art>svg{height:clamp(155px,26dvh,240px)}
+ .force-tile{padding:10px}
+ .force-tile h3,.compare h3{font-size:clamp(16px,4.2vw,21px)}
+ .force-art{width:100%}
+ .leaders{display:none}
+ .definition-panel{position:relative;left:auto;bottom:auto;translate:none;margin:10px auto 0;width:100%;font-size:clamp(15px,3.8vw,20px);padding:12px 14px}
+ .mini-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mini-pair .art-card>svg{height:clamp(100px,18dvh,145px)}
+ .mini-pair .art-card figcaption{font-size:clamp(13px,3.4vw,16px)}
+ #s8 .speech{min-height:60px;padding:14px;font-size:clamp(19px,5.2vw,28px)}
+ .body-force-figure>svg{height:clamp(190px,34dvh,300px)}
+ .quiz-answer{min-height:76px}
+ #s11 .compare button{font-size:clamp(15px,4vw,22px)}
+ .compare button{font-size:clamp(14px,3.8vw,18px);padding:8px 10px}
+ .lab-svg,.sensor-grid .lab-svg{height:auto;min-height:170px}
+ .sim-legend{gap:5px 10px;font-size:clamp(13px,3.5vw,17px)}
+ .video-link{min-height:74px;padding:12px}
+ .video-wrap video,#lantern-video{max-height:38dvh;min-height:140px}
+ #worksheet-view{height:clamp(250px,46dvh,440px)}
+ .worksheet-tools{gap:6px;padding:8px;font-size:12px;flex-wrap:wrap}
+ .worksheet-tools button{padding:6px 9px}
+ #s18 .assessment img{max-height:54dvh}
+ dialog{padding:16px;border-radius:18px}
+ #volume-dialog #volume-title{font-size:clamp(20px,5.5vw,30px)}
+ #volume-dialog .modal-list{font-size:clamp(16px,4.2vw,24px)}
+}
 </style></head>
 <body class="">
 <div class="toolbar"><button id="screen-awake" type="button" data-state="active" title="수업자료가 보이는 동안 화면이 꺼지지 않도록 유지합니다.">화면 유지 중</button><button id="edit" type="button" aria-pressed="false">편집 OFF</button><button id="save" type="button">HTML 저장</button><span class="help">드래그: 이동 · 방향키: 1px / Shift: 10px · Ctrl+더블클릭: 글 수정 · Esc: 종료</span></div>
